@@ -113,7 +113,10 @@ onUpdated(checkStatus)
 // so nothing changes until something scrolls beneath it.
 .nb-page-header--sticky {
   position: sticky;
-  inset-block-start: 0;
+  // Flush with the top of the scroll area. NbShell's main region pads its
+  // top, and a header stuck at 0 sat that far down, with the content scrolling
+  // under it showing through the gap. Outside NbShell the offset is 0.
+  inset-block-start: calc(-1 * var(--nb-shell-main-padding-top, 0px));
   z-index: 2;
   padding-block: var(--nb-spacing-16) var(--nb-spacing-12);
   background: var(--nb-c-surface);
