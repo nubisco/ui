@@ -93,19 +93,23 @@
   * Remove the gray background on active links in IE 10.
   */
 
-  /* `:where()` keeps the reset at zero specificity, so anything a component
-   * says about its own anchor wins. As a bare `a` it outranked NbButton's
-   * zero-specificity `position: relative` on a touch phone, so a link button
-   * (`href`) lost its positioning context and its invisible 44px tap box
-   * stretched over the whole page and swallowed every tap. */
-  :where(a) {
-    background-color: transparent;
-    all: unset;
-    /* `all: unset` resets box-sizing to content-box, and the element
-     * selector outranks the `*` border-box rule above, so every anchor
-     * (including link-rendered components like NbCard) would overflow the
-     * box its layout gave it by its own padding and border. */
-    box-sizing: border-box;
+  /* In a cascade layer, so anything a component says about its own anchor
+   * wins, whatever order the stylesheets load in. As a bare `a` it outranked
+   * NbButton's zero-specificity `position: relative` on a touch phone, and as
+   * `:where(a)` it still tied with it and won whenever it loaded later (Accord,
+   * 2026-11-28): a link button (`href`) lost its positioning context and its
+   * invisible 44px tap box stretched over the whole page and swallowed every
+   * tap. Unlayered rules always beat layered ones, at any specificity. */
+  @layer nb-reset {
+    :where(a) {
+      background-color: transparent;
+      all: unset;
+      /* `all: unset` resets box-sizing to content-box, and the element
+       * selector outranks the `*` border-box rule above, so every anchor
+       * (including link-rendered components like NbCard) would overflow the
+       * box its layout gave it by its own padding and border. */
+      box-sizing: border-box;
+    }
   }
 
   /* `all: unset` also takes the browser's own `cursor: pointer` off every

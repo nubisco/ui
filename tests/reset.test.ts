@@ -37,6 +37,8 @@ describe('reset specificity', () => {
   it('puts every element selector inside :where()', () => {
     const loud = selectors().filter((selector) => {
       if (KEPT.has(selector)) return false
+      // An at-rule (the anchor reset's cascade layer) is not a selector.
+      if (selector.startsWith('@')) return false
       // A pseudo-element on its own is fine: it carries no element.
       if (selector.startsWith('::')) return false
       // Each comma-separated part must be a :where(...) group, optionally
@@ -54,5 +56,16 @@ describe('reset specificity', () => {
 
   it('keeps [hidden] winning over a component display', () => {
     expect(selectors()).toContain('[hidden]')
+  })
+
+  // A tie at zero specificity is decided by load order, so the anchor reset
+  // (`all: unset`, which includes `position`) beat NbButton's zero-specificity
+  // `position: relative` whenever it loaded later, and a link button's
+  // invisible tap box covered the whole page on a phone (Accord, 2026-11-28).
+  // In a cascade layer it loses to every unlayered rule, whatever the order.
+  it('keeps the anchor reset in a cascade layer', () => {
+    expect(css).toMatch(
+      /@layer nb-reset\s*\{\s*:where\(a\)\s*\{[^}]*all: unset/,
+    )
   })
 })
