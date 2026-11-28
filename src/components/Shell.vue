@@ -1898,7 +1898,11 @@ defineExpose({
   background: var(--nb-shell-main-bg, var(--nb-c-surface));
   // Inline padding shares the chrome token so page content sits on the same
   // rail as the topbar and fixedbar; a private value here drifts the two.
-  padding: 1.5rem var(--nb-shell-chrome-padding-x);
+  // Published so a sticky child (NbPageHeader's sticky) can sit flush with
+  // the top of the scroll area instead of one padding below it, where the
+  // content scrolling under it showed through.
+  --nb-shell-main-padding-top: 1.5rem;
+  padding: var(--nb-shell-main-padding-top) var(--nb-shell-chrome-padding-x);
   overflow-y: auto;
   overflow-x: hidden;
   min-height: 0;
@@ -2250,6 +2254,7 @@ defineExpose({
   --nb-shell-chrome-padding-x: calc(var(--nb-base-unit) * 2); // 16px
 
   .nb-shell__main {
+    --nb-shell-main-padding-top: 1rem;
     padding: 1rem;
   }
 }
@@ -2357,6 +2362,7 @@ defineExpose({
 // its decorative padding rather than the content.
 @media (max-width: 480px) {
   .nb-shell__main {
+    --nb-shell-main-padding-top: 0.75rem;
     padding: 0.75rem;
   }
 
