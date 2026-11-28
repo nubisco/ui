@@ -1,3 +1,11 @@
+## [5.69.3](https://github.com/nubisco/ui/compare/v5.69.2...v5.69.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* **page-header:** on a phone slot actions drop under a long title ([#25](https://github.com/nubisco/ui/issues/25)) ([0e1b58e](https://github.com/nubisco/ui/commit/0e1b58ec8d28fc4e72e00189b58b014256cadc84))
+* **reset:** the anchor reset sits in a cascade layer, so a link button keeps its tap box on a phone ([#26](https://github.com/nubisco/ui/issues/26)) ([21c84b3](https://github.com/nubisco/ui/commit/21c84b32ea1cfdea73e41eb6beee33642cbd5e0d))
+
 ## [5.69.2](https://github.com/nubisco/ui/compare/v5.69.1...v5.69.2) (2026-11-28)
 
 
