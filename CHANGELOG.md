@@ -1,3 +1,10 @@
+## [5.69.4](https://github.com/nubisco/ui/compare/v5.69.3...v5.69.4) (2026-11-28)
+
+
+### Bug Fixes
+
+* **page-header:** a sticky header sits flush with the top of the shell ([#27](https://github.com/nubisco/ui/issues/27)) ([ba4c2fb](https://github.com/nubisco/ui/commit/ba4c2fb936fe55028f77c24aba864f23b35cb106))
+
 ## [5.69.3](https://github.com/nubisco/ui/compare/v5.69.2...v5.69.3) (2026-11-28)
 
 
