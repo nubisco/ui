@@ -1,0 +1,390 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NbUserMenu default render > is unchanged: accounts unknown, no brand > panel 1`] = `
+"<div class="nb-user-menu__panel nb-user-menu-pop-enter-from nb-user-menu-pop-enter-active" style="left: 12px; bottom: 768px;" role="menu"><p class="nb-user-menu__label">Signed in as</p><p class="nb-user-menu__email">jose@nubisco.io</p><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="users"></i> Switch account</button><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="plus"></i> Use another account</button><!-- Appearance is a personal setting, so it lives here in every
+               product. Built in, so no product hand-rolls its own block. --><!--v-if--><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="user"></i> Profile</button><button type="button" role="menuitem" class="nb-user-menu__action nb-user-menu__action--danger"><i class="nb-icon" data-testid="nb-icon" data-name="sign-out"></i> Sign out</button><!--v-if--></div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: accounts unknown, no brand > trigger 1`] = `
+"<div class="nb-user-menu">
+  <!-- Expanded rail: a labelled row, so the account lines up with the
+           labelled items above it instead of floating as a lone circle. The
+           visible name is the accessible name; no aria-label overrides it. --><button type="button" class="nb-user-menu__avatar" title="jose@nubisco.io" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">J</button>
+  <!--teleport start-->
+  <!--teleport end-->
+</div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: default > panel 1`] = `
+"<div class="nb-user-menu__panel nb-user-menu-pop-enter-from nb-user-menu-pop-enter-active" style="left: 12px; bottom: 768px;" role="menu"><p class="nb-user-menu__label">Signed in as</p><p class="nb-user-menu__email">jose@nubisco.io</p><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><!--v-if--><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="plus"></i> Use another account</button><!-- Appearance is a personal setting, so it lives here in every
+               product. Built in, so no product hand-rolls its own block. --><!--v-if--><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="user"></i> Profile</button><button type="button" role="menuitem" class="nb-user-menu__action nb-user-menu__action--danger"><i class="nb-icon" data-testid="nb-icon" data-name="sign-out"></i> Sign out</button><div class="nb-user-menu__divider" role="separator"></div><p class="nb-user-menu__brand"><!--v-if--><span class="nb-user-menu__brand-name">Accord</span><!--v-if--><span> by </span><svg width="13px" height="13px" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="nb-user-menu__mark"><!--v-if--><defs><linearGradient id="nb-nubisco-mark-ID-g1" gradientUnits="userSpaceOnUse" x1="119.61" y1="36.855" x2="119.61" y2="381.922" spreadMethod="pad" gradientTransform="matrix(-0.887141, -0.461497, 0.40987, -0.999167, 140.11236, 473.94595)"><stop offset="0" stop-color="rgb(254,216,103)"></stop><stop offset="0.51" stop-color="rgb(250,71,78)"></stop><stop offset="1" stop-color="rgb(173,55,159)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g3" gradientUnits="userSpaceOnUse" x1="143.989" y1="36.855" x2="143.989" y2="179.9" gradientTransform="matrix(0.887207, 0.461371, -0.426978, 0.821069, 78.224142, -58.961861)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.17"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.03"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g2" gradientUnits="userSpaceOnUse" x1="91.703" y1="328.267" x2="91.703" y2="381.922" gradientTransform="matrix(-0.601925, -0.798552, 1.256661, -1.089764, -307.90801, 812.885223)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.38"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.2"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g8" gradientUnits="userSpaceOnUse" x1="348.688" y1="35.889" x2="348.688" y2="116.548" gradientTransform="matrix(-0.503716, -0.863869, 1.170135, -0.682295, 434.155647, 419.539108)"><stop offset="0" stop-color="rgb(254,171,107)" stop-opacity="0.56"></stop><stop offset="0.745" stop-color="rgb(255,253,207)"></stop><stop offset="1" stop-color="rgb(255,253,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g10" gradientUnits="userSpaceOnUse" x1="338.142" y1="47.006" x2="338.142" y2="121.215" gradientTransform="matrix(0.75452, 0.656277, -1.016572, 1.16875, 168.120543, -239.018367)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.35"></stop><stop offset="0.611" stop-color="rgb(255,255,255)" stop-opacity="0.2"></stop><stop offset="0.656" stop-color="rgb(255,255,255)" stop-opacity="0.09"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.05"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g7" gradientUnits="userSpaceOnUse" x1="286.279" y1="128.145" x2="286.279" y2="381.893" gradientTransform="matrix(0.980122, -0.198399, 0.201333, 0.99503, -34.83682, 58.72465)"><stop offset="0" stop-color="rgb(94,33,120)" stop-opacity="0"></stop><stop offset="0.23" stop-color="rgb(94,33,116)" stop-opacity="0"></stop><stop offset="1" stop-color="rgb(94,32,119)" stop-opacity="0.77"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g0" gradientUnits="userSpaceOnUse" x1="220.396" y1="36.815" x2="220.396" y2="381.893" gradientTransform="matrix(0.909593, -0.415502, 0.458149, 0.999272, -61.507814, 91.882297)"><stop offset="0" stop-color="rgb(105,187,99)"></stop><stop offset="0.5" stop-color="rgb(16,169,164)"></stop><stop offset="1" stop-color="rgb(11,130,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g4" gradientUnits="userSpaceOnUse" x1="197.5" y1="36.815" x2="197.5" y2="132.342" gradientTransform="matrix(0.419296, -0.90785, 1.050658, 0.485253, 18.526692, 214.196105)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.45"></stop><stop offset="1" stop-color="rgb(7,226,201)" stop-opacity="0.85"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g5" gradientUnits="userSpaceOnUse" x1="197.5" y1="59.48" x2="197.5" y2="132.342" gradientTransform="matrix(0.450388, -0.892832, 1.886975, 0.951884, -71.46741, 184.345316)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.6"></stop><stop offset="0.461" stop-color="rgb(255,255,255)" stop-opacity="0.71"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.82"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g6" gradientUnits="userSpaceOnUse" x1="258.091" y1="319.547" x2="258.091" y2="338.393" gradientTransform="matrix(0.172631, -0.984987, 3.998703, 0.700821, -1101.160809, 355.271073)"><stop offset="0" stop-color="rgb(5,219,226)" stop-opacity="0.96"></stop><stop offset="0.493" stop-color="rgb(5,219,226)" stop-opacity="0.74"></stop><stop offset="1" stop-color="rgb(5,219,226)" stop-opacity="0.34"></stop></linearGradient></defs><g transform="matrix(0.924856, 0, 0, 0.924856, -44.998852, -33.191986)"><g id="group-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 48.655 381.922 C 119.827 257.14 51.704 41.212 190.566 36.855 C 173.148 402.723 82.723 380.123 48.655 381.922 Z"></path><path fill="url(#nb-nubisco-mark-ID-g3)" d="M 177.776 179.9 C 120.488 51.712 97.413 142.969 97.413 142.969 C 107.668 83.266 128.325 38.808 190.566 36.855 C 187.88 93.268 183.459 140.445 177.776 179.9 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 48.655 381.922 C 58.078 365.401 65.06 347.282 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 C 103.379 387.36 67.445 380.93 48.655 381.922 Z"></path><path fill="rgb(255,254,155)" d="M 134.752 331.941 C 121.122 337.936 81.551 344.779 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 Z"></path></g><g id="object-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 216.182 182.535 312.866 21.948 394.655 36.85 C 335.339 159.09 350.166 381.893 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g8)" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 329.996 51.072 363.412 31.158 394.655 36.85 C 383.206 60.444 374.519 87.785 367.694 116.548 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.46" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 352.21 71.129 367.694 116.548 367.694 116.548 Z"></path><path fill="url(#nb-nubisco-mark-ID-g10)" d="M 384.493 47.025 C 335.553 54.802 291.791 121.215 291.791 121.215 C 291.791 121.215 326.809 45.627 384.493 47.025 Z"></path><path fill="url(#nb-nubisco-mark-ID-g7)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 235.099 274.144 249.538 189.083 278.815 128.145 C 290.999 161.58 298.453 349.688 327.158 367.997 C 323.596 376.899 319.308 381.893 313.875 381.893 Z"></path></g><g id="object-2"><path fill="url(#nb-nubisco-mark-ID-g0)" d="M 313.875 381.893 C 139.653 381.893 253.533 88.786 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 311.395 48.025 251.672 276.857 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g4)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 238.545 41.284 258.095 80.336 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g5)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 183.216 63.321 231.803 93.322 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 313.875 381.893 C 262.355 381.893 236.028 356.261 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 C 299.608 352.085 305.684 368.063 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g6)" d="M 294.954 334.741 C 271.602 341.74 244.333 340.344 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.11" d="M 164.386 48.742 C 244.371 44.544 268.345 190.719 268.345 190.719 C 249.39 92.792 222.974 38.013 164.386 48.742 Z"></path></g></g></svg><span class="nb-user-menu__brand-name">Nubisco</span></p></div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: default > trigger 1`] = `
+"<div class="nb-user-menu">
+  <!-- Expanded rail: a labelled row, so the account lines up with the
+           labelled items above it instead of floating as a lone circle. The
+           visible name is the accessible name; no aria-label overrides it. --><button type="button" class="nb-user-menu__avatar" title="jose@nubisco.io" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">J</button>
+  <!--teleport start-->
+  <!--teleport end-->
+</div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: identity trigger, theme, role > panel 1`] = `
+"<div class="nb-user-menu__panel nb-user-menu-pop-enter-from nb-user-menu-pop-enter-active" style="left: 12px; bottom: 768px;" role="menu"><p class="nb-user-menu__label">Signed in as</p><p class="nb-user-menu__email">jose@nubisco.io</p><p class="nb-user-menu__role"><i class="nb-icon" data-testid="nb-icon" data-name="shield-star"></i> Operator</p><div class="nb-user-menu__divider" role="separator"></div><!--v-if--><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="plus"></i> Use another account</button><!-- Appearance is a personal setting, so it lives here in every
+               product. Built in, so no product hand-rolls its own block. --><div class="nb-user-menu__divider" role="separator"></div><div class="nb-user-menu__appearance" role="group" aria-labelledby="nb-user-menu-appearance-ID"><p id="nb-user-menu-appearance-ID" class="nb-user-menu__appearance-title">Appearance</p><div data-v-bc8a11b6="" class="nb-radio"><!--v-if--><div data-v-bc8a11b6="" class="nb-radio__group nb-radio__group--vertical" role="radiogroup"><label data-v-bc8a11b6="" class="nb-radio__option"><span data-v-bc8a11b6="" class="nb-radio__control"><input data-v-bc8a11b6="" type="radio" name="nb-user-menu-appearance-ID" class="nb-radio__input" value="light"><span data-v-bc8a11b6="" class="nb-radio__circle"><!--v-if--></span></span><span data-v-bc8a11b6="" class="nb-radio__text">Light</span></label><label data-v-bc8a11b6="" class="nb-radio__option"><span data-v-bc8a11b6="" class="nb-radio__control"><input data-v-bc8a11b6="" type="radio" name="nb-user-menu-appearance-ID" class="nb-radio__input" value="dark"><span data-v-bc8a11b6="" class="nb-radio__circle"><!--v-if--></span></span><span data-v-bc8a11b6="" class="nb-radio__text">Dark</span></label><label data-v-bc8a11b6="" class="nb-radio__option"><span data-v-bc8a11b6="" class="nb-radio__control"><input data-v-bc8a11b6="" type="radio" name="nb-user-menu-appearance-ID" checked="" class="nb-radio__input" value="system"><span data-v-bc8a11b6="" class="nb-radio__circle"><span data-v-bc8a11b6="" class="nb-radio__dot"></span></span></span><span data-v-bc8a11b6="" class="nb-radio__text">Match my system</span></label></div><!--v-if--></div></div><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="user"></i> Profile</button><button type="button" role="menuitem" class="nb-user-menu__action nb-user-menu__action--danger"><i class="nb-icon" data-testid="nb-icon" data-name="sign-out"></i> Sign out</button><div class="nb-user-menu__divider" role="separator"></div><p class="nb-user-menu__brand"><!--v-if--><span class="nb-user-menu__brand-name">Accord</span><!--v-if--><span> by </span><svg width="13px" height="13px" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="nb-user-menu__mark"><!--v-if--><defs><linearGradient id="nb-nubisco-mark-ID-g1" gradientUnits="userSpaceOnUse" x1="119.61" y1="36.855" x2="119.61" y2="381.922" spreadMethod="pad" gradientTransform="matrix(-0.887141, -0.461497, 0.40987, -0.999167, 140.11236, 473.94595)"><stop offset="0" stop-color="rgb(254,216,103)"></stop><stop offset="0.51" stop-color="rgb(250,71,78)"></stop><stop offset="1" stop-color="rgb(173,55,159)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g3" gradientUnits="userSpaceOnUse" x1="143.989" y1="36.855" x2="143.989" y2="179.9" gradientTransform="matrix(0.887207, 0.461371, -0.426978, 0.821069, 78.224142, -58.961861)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.17"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.03"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g2" gradientUnits="userSpaceOnUse" x1="91.703" y1="328.267" x2="91.703" y2="381.922" gradientTransform="matrix(-0.601925, -0.798552, 1.256661, -1.089764, -307.90801, 812.885223)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.38"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.2"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g8" gradientUnits="userSpaceOnUse" x1="348.688" y1="35.889" x2="348.688" y2="116.548" gradientTransform="matrix(-0.503716, -0.863869, 1.170135, -0.682295, 434.155647, 419.539108)"><stop offset="0" stop-color="rgb(254,171,107)" stop-opacity="0.56"></stop><stop offset="0.745" stop-color="rgb(255,253,207)"></stop><stop offset="1" stop-color="rgb(255,253,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g10" gradientUnits="userSpaceOnUse" x1="338.142" y1="47.006" x2="338.142" y2="121.215" gradientTransform="matrix(0.75452, 0.656277, -1.016572, 1.16875, 168.120543, -239.018367)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.35"></stop><stop offset="0.611" stop-color="rgb(255,255,255)" stop-opacity="0.2"></stop><stop offset="0.656" stop-color="rgb(255,255,255)" stop-opacity="0.09"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.05"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g7" gradientUnits="userSpaceOnUse" x1="286.279" y1="128.145" x2="286.279" y2="381.893" gradientTransform="matrix(0.980122, -0.198399, 0.201333, 0.99503, -34.83682, 58.72465)"><stop offset="0" stop-color="rgb(94,33,120)" stop-opacity="0"></stop><stop offset="0.23" stop-color="rgb(94,33,116)" stop-opacity="0"></stop><stop offset="1" stop-color="rgb(94,32,119)" stop-opacity="0.77"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g0" gradientUnits="userSpaceOnUse" x1="220.396" y1="36.815" x2="220.396" y2="381.893" gradientTransform="matrix(0.909593, -0.415502, 0.458149, 0.999272, -61.507814, 91.882297)"><stop offset="0" stop-color="rgb(105,187,99)"></stop><stop offset="0.5" stop-color="rgb(16,169,164)"></stop><stop offset="1" stop-color="rgb(11,130,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g4" gradientUnits="userSpaceOnUse" x1="197.5" y1="36.815" x2="197.5" y2="132.342" gradientTransform="matrix(0.419296, -0.90785, 1.050658, 0.485253, 18.526692, 214.196105)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.45"></stop><stop offset="1" stop-color="rgb(7,226,201)" stop-opacity="0.85"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g5" gradientUnits="userSpaceOnUse" x1="197.5" y1="59.48" x2="197.5" y2="132.342" gradientTransform="matrix(0.450388, -0.892832, 1.886975, 0.951884, -71.46741, 184.345316)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.6"></stop><stop offset="0.461" stop-color="rgb(255,255,255)" stop-opacity="0.71"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.82"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g6" gradientUnits="userSpaceOnUse" x1="258.091" y1="319.547" x2="258.091" y2="338.393" gradientTransform="matrix(0.172631, -0.984987, 3.998703, 0.700821, -1101.160809, 355.271073)"><stop offset="0" stop-color="rgb(5,219,226)" stop-opacity="0.96"></stop><stop offset="0.493" stop-color="rgb(5,219,226)" stop-opacity="0.74"></stop><stop offset="1" stop-color="rgb(5,219,226)" stop-opacity="0.34"></stop></linearGradient></defs><g transform="matrix(0.924856, 0, 0, 0.924856, -44.998852, -33.191986)"><g id="group-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 48.655 381.922 C 119.827 257.14 51.704 41.212 190.566 36.855 C 173.148 402.723 82.723 380.123 48.655 381.922 Z"></path><path fill="url(#nb-nubisco-mark-ID-g3)" d="M 177.776 179.9 C 120.488 51.712 97.413 142.969 97.413 142.969 C 107.668 83.266 128.325 38.808 190.566 36.855 C 187.88 93.268 183.459 140.445 177.776 179.9 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 48.655 381.922 C 58.078 365.401 65.06 347.282 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 C 103.379 387.36 67.445 380.93 48.655 381.922 Z"></path><path fill="rgb(255,254,155)" d="M 134.752 331.941 C 121.122 337.936 81.551 344.779 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 Z"></path></g><g id="object-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 216.182 182.535 312.866 21.948 394.655 36.85 C 335.339 159.09 350.166 381.893 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g8)" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 329.996 51.072 363.412 31.158 394.655 36.85 C 383.206 60.444 374.519 87.785 367.694 116.548 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.46" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 352.21 71.129 367.694 116.548 367.694 116.548 Z"></path><path fill="url(#nb-nubisco-mark-ID-g10)" d="M 384.493 47.025 C 335.553 54.802 291.791 121.215 291.791 121.215 C 291.791 121.215 326.809 45.627 384.493 47.025 Z"></path><path fill="url(#nb-nubisco-mark-ID-g7)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 235.099 274.144 249.538 189.083 278.815 128.145 C 290.999 161.58 298.453 349.688 327.158 367.997 C 323.596 376.899 319.308 381.893 313.875 381.893 Z"></path></g><g id="object-2"><path fill="url(#nb-nubisco-mark-ID-g0)" d="M 313.875 381.893 C 139.653 381.893 253.533 88.786 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 311.395 48.025 251.672 276.857 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g4)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 238.545 41.284 258.095 80.336 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g5)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 183.216 63.321 231.803 93.322 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 313.875 381.893 C 262.355 381.893 236.028 356.261 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 C 299.608 352.085 305.684 368.063 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g6)" d="M 294.954 334.741 C 271.602 341.74 244.333 340.344 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.11" d="M 164.386 48.742 C 244.371 44.544 268.345 190.719 268.345 190.719 C 249.39 92.792 222.974 38.013 164.386 48.742 Z"></path></g></g></svg><span class="nb-user-menu__brand-name">Nubisco</span></p></div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: identity trigger, theme, role > trigger 1`] = `
+"<div class="nb-user-menu nb-user-menu--identity nb-user-menu--elevated">
+  <!-- Expanded rail: a labelled row, so the account lines up with the
+           labelled items above it instead of floating as a lone circle. The
+           visible name is the accessible name; no aria-label overrides it. --><button type="button" class="nb-user-menu__identity" title="jose@nubisco.io" aria-haspopup="menu" aria-expanded="false"><span class="nb-user-menu__avatar" aria-hidden="true">J</span><span class="nb-user-menu__identity-text"><span class="nb-user-menu__identity-name">José</span><span class="nb-user-menu__identity-email">jose@nubisco.io</span><span class="nb-user-menu__sr-only"> (Operator)</span></span></button>
+  <!--teleport start-->
+  <!--teleport end-->
+</div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: inline accounts > panel 1`] = `
+"<div class="nb-user-menu__panel nb-user-menu-pop-enter-from nb-user-menu-pop-enter-active" style="left: 12px; bottom: 768px;" role="menu"><p class="nb-user-menu__label">Signed in as</p><p class="nb-user-menu__email">jose@nubisco.io</p><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><!-- The remove control is a sibling of the account's button,
+                   not an icon inside it: a button cannot hold another
+                   control, and the clickable icon it used to be was out of
+                   reach of the keyboard and had no name. --><div class="nb-user-menu__account-row" role="none"><button type="button" role="menuitem" class="nb-user-menu__account nb-user-menu__account--current" disabled=""><span class="nb-user-menu__account-main"><span class="nb-user-menu__account-email">jose@nubisco.io</span><!--v-if--></span><i class="nb-icon nb-user-menu__check" data-testid="nb-icon" data-name="check"></i></button><!--v-if--></div><div class="nb-user-menu__account-row" role="none"><button type="button" role="menuitem" class="nb-user-menu__account"><span class="nb-user-menu__account-main"><span class="nb-user-menu__account-email">tools@nubisco.io</span><span class="nb-user-menu__account-name">Tools</span></span><!--v-if--></button><button data-IDc9d0845="" class="nb-button nb-button--ghost nb-button--sm nb-button--icon-only nb-user-menu__remove" aria-label="Sign this account out of this browser" type="button" role="menuitem" data-nb-tooltip-anchor=""><!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDc9d0845="" class="nb-icon nb-button__icon" data-testid="nb-icon" data-name="x" data-weight="regular"></i></span></button></div><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="plus"></i> Use another account</button><!-- Appearance is a personal setting, so it lives here in every
+               product. Built in, so no product hand-rolls its own block. --><!--v-if--><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><button type="button" role="menuitem" class="nb-user-menu__action"><i class="nb-icon" data-testid="nb-icon" data-name="user"></i> Profile</button><button type="button" role="menuitem" class="nb-user-menu__action nb-user-menu__action--danger"><i class="nb-icon" data-testid="nb-icon" data-name="sign-out"></i> Sign out</button><div class="nb-user-menu__divider" role="separator"></div><p class="nb-user-menu__brand"><!--v-if--><span class="nb-user-menu__brand-name">Accord</span><!--v-if--><span> by </span><svg width="13px" height="13px" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="nb-user-menu__mark"><!--v-if--><defs><linearGradient id="nb-nubisco-mark-ID-g1" gradientUnits="userSpaceOnUse" x1="119.61" y1="36.855" x2="119.61" y2="381.922" spreadMethod="pad" gradientTransform="matrix(-0.887141, -0.461497, 0.40987, -0.999167, 140.11236, 473.94595)"><stop offset="0" stop-color="rgb(254,216,103)"></stop><stop offset="0.51" stop-color="rgb(250,71,78)"></stop><stop offset="1" stop-color="rgb(173,55,159)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g3" gradientUnits="userSpaceOnUse" x1="143.989" y1="36.855" x2="143.989" y2="179.9" gradientTransform="matrix(0.887207, 0.461371, -0.426978, 0.821069, 78.224142, -58.961861)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.17"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.03"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g2" gradientUnits="userSpaceOnUse" x1="91.703" y1="328.267" x2="91.703" y2="381.922" gradientTransform="matrix(-0.601925, -0.798552, 1.256661, -1.089764, -307.90801, 812.885223)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.38"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.2"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g8" gradientUnits="userSpaceOnUse" x1="348.688" y1="35.889" x2="348.688" y2="116.548" gradientTransform="matrix(-0.503716, -0.863869, 1.170135, -0.682295, 434.155647, 419.539108)"><stop offset="0" stop-color="rgb(254,171,107)" stop-opacity="0.56"></stop><stop offset="0.745" stop-color="rgb(255,253,207)"></stop><stop offset="1" stop-color="rgb(255,253,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g10" gradientUnits="userSpaceOnUse" x1="338.142" y1="47.006" x2="338.142" y2="121.215" gradientTransform="matrix(0.75452, 0.656277, -1.016572, 1.16875, 168.120543, -239.018367)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.35"></stop><stop offset="0.611" stop-color="rgb(255,255,255)" stop-opacity="0.2"></stop><stop offset="0.656" stop-color="rgb(255,255,255)" stop-opacity="0.09"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.05"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g7" gradientUnits="userSpaceOnUse" x1="286.279" y1="128.145" x2="286.279" y2="381.893" gradientTransform="matrix(0.980122, -0.198399, 0.201333, 0.99503, -34.83682, 58.72465)"><stop offset="0" stop-color="rgb(94,33,120)" stop-opacity="0"></stop><stop offset="0.23" stop-color="rgb(94,33,116)" stop-opacity="0"></stop><stop offset="1" stop-color="rgb(94,32,119)" stop-opacity="0.77"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g0" gradientUnits="userSpaceOnUse" x1="220.396" y1="36.815" x2="220.396" y2="381.893" gradientTransform="matrix(0.909593, -0.415502, 0.458149, 0.999272, -61.507814, 91.882297)"><stop offset="0" stop-color="rgb(105,187,99)"></stop><stop offset="0.5" stop-color="rgb(16,169,164)"></stop><stop offset="1" stop-color="rgb(11,130,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g4" gradientUnits="userSpaceOnUse" x1="197.5" y1="36.815" x2="197.5" y2="132.342" gradientTransform="matrix(0.419296, -0.90785, 1.050658, 0.485253, 18.526692, 214.196105)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.45"></stop><stop offset="1" stop-color="rgb(7,226,201)" stop-opacity="0.85"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g5" gradientUnits="userSpaceOnUse" x1="197.5" y1="59.48" x2="197.5" y2="132.342" gradientTransform="matrix(0.450388, -0.892832, 1.886975, 0.951884, -71.46741, 184.345316)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.6"></stop><stop offset="0.461" stop-color="rgb(255,255,255)" stop-opacity="0.71"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.82"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g6" gradientUnits="userSpaceOnUse" x1="258.091" y1="319.547" x2="258.091" y2="338.393" gradientTransform="matrix(0.172631, -0.984987, 3.998703, 0.700821, -1101.160809, 355.271073)"><stop offset="0" stop-color="rgb(5,219,226)" stop-opacity="0.96"></stop><stop offset="0.493" stop-color="rgb(5,219,226)" stop-opacity="0.74"></stop><stop offset="1" stop-color="rgb(5,219,226)" stop-opacity="0.34"></stop></linearGradient></defs><g transform="matrix(0.924856, 0, 0, 0.924856, -44.998852, -33.191986)"><g id="group-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 48.655 381.922 C 119.827 257.14 51.704 41.212 190.566 36.855 C 173.148 402.723 82.723 380.123 48.655 381.922 Z"></path><path fill="url(#nb-nubisco-mark-ID-g3)" d="M 177.776 179.9 C 120.488 51.712 97.413 142.969 97.413 142.969 C 107.668 83.266 128.325 38.808 190.566 36.855 C 187.88 93.268 183.459 140.445 177.776 179.9 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 48.655 381.922 C 58.078 365.401 65.06 347.282 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 C 103.379 387.36 67.445 380.93 48.655 381.922 Z"></path><path fill="rgb(255,254,155)" d="M 134.752 331.941 C 121.122 337.936 81.551 344.779 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 Z"></path></g><g id="object-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 216.182 182.535 312.866 21.948 394.655 36.85 C 335.339 159.09 350.166 381.893 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g8)" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 329.996 51.072 363.412 31.158 394.655 36.85 C 383.206 60.444 374.519 87.785 367.694 116.548 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.46" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 352.21 71.129 367.694 116.548 367.694 116.548 Z"></path><path fill="url(#nb-nubisco-mark-ID-g10)" d="M 384.493 47.025 C 335.553 54.802 291.791 121.215 291.791 121.215 C 291.791 121.215 326.809 45.627 384.493 47.025 Z"></path><path fill="url(#nb-nubisco-mark-ID-g7)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 235.099 274.144 249.538 189.083 278.815 128.145 C 290.999 161.58 298.453 349.688 327.158 367.997 C 323.596 376.899 319.308 381.893 313.875 381.893 Z"></path></g><g id="object-2"><path fill="url(#nb-nubisco-mark-ID-g0)" d="M 313.875 381.893 C 139.653 381.893 253.533 88.786 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 311.395 48.025 251.672 276.857 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g4)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 238.545 41.284 258.095 80.336 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g5)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 183.216 63.321 231.803 93.322 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 313.875 381.893 C 262.355 381.893 236.028 356.261 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 C 299.608 352.085 305.684 368.063 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g6)" d="M 294.954 334.741 C 271.602 341.74 244.333 340.344 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.11" d="M 164.386 48.742 C 244.371 44.544 268.345 190.719 268.345 190.719 C 249.39 92.792 222.974 38.013 164.386 48.742 Z"></path></g></g></svg><span class="nb-user-menu__brand-name">Nubisco</span></p></div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: inline accounts > trigger 1`] = `
+"<div class="nb-user-menu">
+  <!-- Expanded rail: a labelled row, so the account lines up with the
+           labelled items above it instead of floating as a lone circle. The
+           visible name is the accessible name; no aria-label overrides it. --><button type="button" class="nb-user-menu__avatar" title="jose@nubisco.io" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">J</button>
+  <!--teleport start-->
+  <!--teleport end-->
+</div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: single account, no profile > panel 1`] = `
+"<div class="nb-user-menu__panel nb-user-menu-pop-enter-from nb-user-menu-pop-enter-active" style="left: 0px; bottom: 776px;" role="menu"><p class="nb-user-menu__label">Signed in as</p><p class="nb-user-menu__email">jose@nubisco.io</p><!--v-if--><!--v-if--><!-- Appearance is a personal setting, so it lives here in every
+               product. Built in, so no product hand-rolls its own block. --><!--v-if--><!--v-if--><div class="nb-user-menu__divider" role="separator"></div><!--v-if--><button type="button" role="menuitem" class="nb-user-menu__action nb-user-menu__action--danger"><i class="nb-icon" data-testid="nb-icon" data-name="sign-out"></i> Sign out</button><div class="nb-user-menu__divider" role="separator"></div><p class="nb-user-menu__brand"><!--v-if--><span class="nb-user-menu__brand-name">Accord</span><!--v-if--><span> by </span><svg width="13px" height="13px" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="nb-user-menu__mark"><!--v-if--><defs><linearGradient id="nb-nubisco-mark-ID-g1" gradientUnits="userSpaceOnUse" x1="119.61" y1="36.855" x2="119.61" y2="381.922" spreadMethod="pad" gradientTransform="matrix(-0.887141, -0.461497, 0.40987, -0.999167, 140.11236, 473.94595)"><stop offset="0" stop-color="rgb(254,216,103)"></stop><stop offset="0.51" stop-color="rgb(250,71,78)"></stop><stop offset="1" stop-color="rgb(173,55,159)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g3" gradientUnits="userSpaceOnUse" x1="143.989" y1="36.855" x2="143.989" y2="179.9" gradientTransform="matrix(0.887207, 0.461371, -0.426978, 0.821069, 78.224142, -58.961861)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.17"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.03"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g2" gradientUnits="userSpaceOnUse" x1="91.703" y1="328.267" x2="91.703" y2="381.922" gradientTransform="matrix(-0.601925, -0.798552, 1.256661, -1.089764, -307.90801, 812.885223)"><stop offset="0" stop-color="rgb(0,0,0)" stop-opacity="0.38"></stop><stop offset="1" stop-color="rgb(0,0,0)" stop-opacity="0.2"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g8" gradientUnits="userSpaceOnUse" x1="348.688" y1="35.889" x2="348.688" y2="116.548" gradientTransform="matrix(-0.503716, -0.863869, 1.170135, -0.682295, 434.155647, 419.539108)"><stop offset="0" stop-color="rgb(254,171,107)" stop-opacity="0.56"></stop><stop offset="0.745" stop-color="rgb(255,253,207)"></stop><stop offset="1" stop-color="rgb(255,253,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g10" gradientUnits="userSpaceOnUse" x1="338.142" y1="47.006" x2="338.142" y2="121.215" gradientTransform="matrix(0.75452, 0.656277, -1.016572, 1.16875, 168.120543, -239.018367)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.35"></stop><stop offset="0.611" stop-color="rgb(255,255,255)" stop-opacity="0.2"></stop><stop offset="0.656" stop-color="rgb(255,255,255)" stop-opacity="0.09"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.05"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g7" gradientUnits="userSpaceOnUse" x1="286.279" y1="128.145" x2="286.279" y2="381.893" gradientTransform="matrix(0.980122, -0.198399, 0.201333, 0.99503, -34.83682, 58.72465)"><stop offset="0" stop-color="rgb(94,33,120)" stop-opacity="0"></stop><stop offset="0.23" stop-color="rgb(94,33,116)" stop-opacity="0"></stop><stop offset="1" stop-color="rgb(94,32,119)" stop-opacity="0.77"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g0" gradientUnits="userSpaceOnUse" x1="220.396" y1="36.815" x2="220.396" y2="381.893" gradientTransform="matrix(0.909593, -0.415502, 0.458149, 0.999272, -61.507814, 91.882297)"><stop offset="0" stop-color="rgb(105,187,99)"></stop><stop offset="0.5" stop-color="rgb(16,169,164)"></stop><stop offset="1" stop-color="rgb(11,130,207)"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g4" gradientUnits="userSpaceOnUse" x1="197.5" y1="36.815" x2="197.5" y2="132.342" gradientTransform="matrix(0.419296, -0.90785, 1.050658, 0.485253, 18.526692, 214.196105)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.45"></stop><stop offset="1" stop-color="rgb(7,226,201)" stop-opacity="0.85"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g5" gradientUnits="userSpaceOnUse" x1="197.5" y1="59.48" x2="197.5" y2="132.342" gradientTransform="matrix(0.450388, -0.892832, 1.886975, 0.951884, -71.46741, 184.345316)"><stop offset="0" stop-color="rgb(255,255,255)" stop-opacity="0.6"></stop><stop offset="0.461" stop-color="rgb(255,255,255)" stop-opacity="0.71"></stop><stop offset="1" stop-color="rgb(255,255,255)" stop-opacity="0.82"></stop></linearGradient><linearGradient id="nb-nubisco-mark-ID-g6" gradientUnits="userSpaceOnUse" x1="258.091" y1="319.547" x2="258.091" y2="338.393" gradientTransform="matrix(0.172631, -0.984987, 3.998703, 0.700821, -1101.160809, 355.271073)"><stop offset="0" stop-color="rgb(5,219,226)" stop-opacity="0.96"></stop><stop offset="0.493" stop-color="rgb(5,219,226)" stop-opacity="0.74"></stop><stop offset="1" stop-color="rgb(5,219,226)" stop-opacity="0.34"></stop></linearGradient></defs><g transform="matrix(0.924856, 0, 0, 0.924856, -44.998852, -33.191986)"><g id="group-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 48.655 381.922 C 119.827 257.14 51.704 41.212 190.566 36.855 C 173.148 402.723 82.723 380.123 48.655 381.922 Z"></path><path fill="url(#nb-nubisco-mark-ID-g3)" d="M 177.776 179.9 C 120.488 51.712 97.413 142.969 97.413 142.969 C 107.668 83.266 128.325 38.808 190.566 36.855 C 187.88 93.268 183.459 140.445 177.776 179.9 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 48.655 381.922 C 58.078 365.401 65.06 347.282 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 C 103.379 387.36 67.445 380.93 48.655 381.922 Z"></path><path fill="rgb(255,254,155)" d="M 134.752 331.941 C 121.122 337.936 81.551 344.779 70.403 328.267 C 88.094 346.662 134.752 331.941 134.752 331.941 Z"></path></g><g id="object-1"><path fill="url(#nb-nubisco-mark-ID-g1)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 216.182 182.535 312.866 21.948 394.655 36.85 C 335.339 159.09 350.166 381.893 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g8)" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 329.996 51.072 363.412 31.158 394.655 36.85 C 383.206 60.444 374.519 87.785 367.694 116.548 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.46" d="M 367.694 116.548 C 367.694 116.548 352.527 74.893 302.72 88.001 C 352.21 71.129 367.694 116.548 367.694 116.548 Z"></path><path fill="url(#nb-nubisco-mark-ID-g10)" d="M 384.493 47.025 C 335.553 54.802 291.791 121.215 291.791 121.215 C 291.791 121.215 326.809 45.627 384.493 47.025 Z"></path><path fill="url(#nb-nubisco-mark-ID-g7)" d="M 313.875 381.893 C 288.098 381.893 268.627 375.477 253.751 364.466 C 235.099 274.144 249.538 189.083 278.815 128.145 C 290.999 161.58 298.453 349.688 327.158 367.997 C 323.596 376.899 319.308 381.893 313.875 381.893 Z"></path></g><g id="object-2"><path fill="url(#nb-nubisco-mark-ID-g0)" d="M 313.875 381.893 C 139.653 381.893 253.533 88.786 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 311.395 48.025 251.672 276.857 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g4)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 141.046 48.182 160.854 37.738 190.253 36.815 C 238.545 41.284 258.095 80.336 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g5)" d="M 268.085 132.342 C 268.085 132.342 206.404 63.594 126.916 65.199 C 183.216 63.321 231.803 93.322 268.085 132.342 Z"></path><path fill="url(#nb-nubisco-mark-ID-g2)" d="M 313.875 381.893 C 262.355 381.893 236.028 356.261 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 C 299.608 352.085 305.684 368.063 313.875 381.893 Z"></path><path fill="url(#nb-nubisco-mark-ID-g6)" d="M 294.954 334.741 C 271.602 341.74 244.333 340.344 221.227 319.547 C 258.674 349.427 294.501 333.052 294.954 334.741 Z"></path><path fill="rgb(255,255,255)" fill-opacity="0.11" d="M 164.386 48.742 C 244.371 44.544 268.345 190.719 268.345 190.719 C 249.39 92.792 222.974 38.013 164.386 48.742 Z"></path></g></g></svg><span class="nb-user-menu__brand-name">Nubisco</span></p></div>"
+`;
+
+exports[`NbUserMenu default render > is unchanged: single account, no profile > trigger 1`] = `
+"<div class="nb-user-menu">
+  <!-- Expanded rail: a labelled row, so the account lines up with the
+           labelled items above it instead of floating as a lone circle. The
+           visible name is the accessible name; no aria-label overrides it. --><button type="button" class="nb-user-menu__avatar" title="jose@nubisco.io" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">J</button>
+  <!--teleport start-->
+  <!--teleport end-->
+</div>"
+`;
+
+exports[`NbUserMenu default render > keeps its compiled styles 1`] = `
+".nb-user-menu {
+  position: relative;
+  display: flex;
+}
+
+.nb-user-menu--identity {
+  width: 100%;
+}
+
+.nb-user-menu .nb-user-menu__avatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--nb-c-layer-border-3);
+  background: var(--nb-c-primary, #6b46c1);
+  color: var(--nb-c-primary-a11y, #fff);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--nb-type-body-sm-size);
+  font-weight: var(--nb-font-weight-semibold, 600);
+  letter-spacing: var(--nb-type-body-sm-letter-spacing);
+  cursor: pointer;
+  padding: 0;
+}
+.nb-user-menu .nb-user-menu__avatar:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.nb-user-menu .nb-user-menu__avatar:focus-visible {
+  outline: 2px solid var(--nb-c-focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--nb-shell-sidebar-bg, var(--nb-c-surface));
+}
+
+.nb-user-menu__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nb-user-menu__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.75rem 0.45rem calc(0.75rem - 6px);
+  border-radius: var(--nb-radius-control-sm);
+  --nb-radius-context: var(--nb-radius-control-sm);
+  border: none;
+  background: none;
+  color: var(--nb-shell-sidebar-link-hover-color, #fff);
+  text-align: left;
+  font: inherit;
+  font-size: var(--nb-type-body-compact-size);
+  cursor: pointer;
+  transition: background var(--nb-motion-quick) ease;
+}
+.nb-user-menu__identity:hover:not(:disabled) {
+  background: var(--nb-shell-sidebar-link-hover-bg, rgba(255, 255, 255, 0.08));
+}
+.nb-user-menu__identity:focus-visible {
+  outline: 2px solid var(--nb-c-focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--nb-shell-sidebar-bg, var(--nb-c-surface));
+}
+.nb-user-menu__identity:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.nb-user-menu__identity-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.nb-user-menu__identity-name,
+.nb-user-menu__identity-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nb-user-menu__identity-name {
+  font-weight: 600;
+}
+
+.nb-user-menu__identity-email {
+  font-size: var(--nb-type-body-sm-size);
+  letter-spacing: var(--nb-type-body-sm-letter-spacing);
+  color: var(--nb-shell-sidebar-link-color);
+}
+
+.nb-user-menu__panel {
+  position: fixed;
+  width: 260px;
+  background: var(--nb-c-layer-3);
+  border: 1px solid var(--nb-c-layer-border-3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  border-radius: var(--nb-radius-popover);
+  --nb-radius-context: var(--nb-radius-popover);
+  padding: 4px;
+  z-index: var(--nb-zindex-menu);
+}
+@media (max-width: 671.98px), (pointer: coarse) and (hover: none) and (max-height: 500px) {
+  .nb-user-menu__panel {
+    max-width: calc(100vw - 16px);
+    z-index: var(--nb-zindex-modal-dropdown);
+  }
+}
+
+.nb-user-menu-pop-enter-active {
+  transition: opacity var(--nb-motion-quick) var(--nb-ease-enter), transform var(--nb-motion-quick) var(--nb-ease-enter);
+}
+
+.nb-user-menu-pop-leave-active {
+  transition: opacity var(--nb-motion-micro) var(--nb-ease-exit);
+}
+
+.nb-user-menu-pop-enter-from {
+  opacity: 0;
+  transform: translateX(-4px);
+}
+
+.nb-user-menu-pop-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-user-menu-pop-enter-from {
+    transform: none;
+  }
+}
+.nb-user-menu__label {
+  margin: 0.15rem 1rem 0;
+  font-size: var(--nb-type-overline-size);
+  font-weight: var(--nb-type-overline-weight);
+  text-transform: var(--nb-type-overline-text-transform);
+  letter-spacing: var(--nb-type-overline-letter-spacing);
+  color: var(--nb-c-text-subtle);
+}
+
+.nb-user-menu__email {
+  margin: 0.1rem 1rem 0.35rem;
+  font-size: var(--nb-type-heading-compact-size);
+  font-weight: 600;
+  color: var(--nb-c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-user-menu--elevated .nb-user-menu__avatar {
+  box-shadow: 0 0 0 2px var(--nb-shell-sidebar-bg, var(--nb-c-layer-1, #fff)), 0 0 0 4px var(--nb-c-warning, #f59e0b);
+}
+
+.nb-user-menu__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 1rem 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: var(--nb-type-body-sm-size);
+  font-weight: 600;
+  color: var(--nb-c-text);
+  background: color-mix(in srgb, var(--nb-c-warning, #f59e0b) 16%, transparent);
+}
+.nb-user-menu__role :deep(svg) {
+  color: var(--nb-c-warning, #f59e0b);
+}
+
+.nb-user-menu__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.nb-user-menu__appearance {
+  padding: 0.25rem 1rem 0.35rem;
+}
+
+.nb-user-menu__appearance-title {
+  margin: 0 0 0.4rem;
+  font-size: var(--nb-type-overline-size);
+  font-weight: var(--nb-type-overline-weight);
+  text-transform: var(--nb-type-overline-text-transform);
+  letter-spacing: var(--nb-type-overline-letter-spacing);
+  color: var(--nb-c-text-subtle);
+}
+
+.nb-user-menu__divider {
+  height: 1px;
+  background: var(--nb-c-layer-border-3);
+  margin: 0.35rem 0;
+}
+
+.nb-user-menu__account,
+.nb-user-menu__action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 0.45rem 0.75rem;
+  font-size: var(--nb-type-body-compact-size);
+  --nb-radius-self: max(0px, calc(var(--nb-radius-context, 0px) - 5px));
+  border-radius: var(--nb-radius-self);
+  font-family: inherit;
+  color: var(--nb-c-text);
+  cursor: pointer;
+  text-align: left;
+}
+.nb-user-menu__account:hover,
+.nb-user-menu__action:hover {
+  background: var(--nb-c-layer-hover-3, rgba(0, 0, 0, 0.05));
+}
+.nb-user-menu__account:focus-visible,
+.nb-user-menu__action:focus-visible {
+  outline: 2px solid var(--nb-c-focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--nb-c-layer-3);
+}
+
+.nb-user-menu__account-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--nb-base-unit) * 0.5);
+}
+.nb-user-menu__account-row .nb-user-menu__account {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nb-user-menu__account--current {
+  cursor: default;
+}
+.nb-user-menu__account--current:hover {
+  background: none;
+}
+
+.nb-user-menu__account-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.nb-user-menu__account-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.nb-user-menu__account-name {
+  font-size: var(--nb-type-body-sm-size);
+  color: var(--nb-c-text-subtle);
+}
+
+.nb-user-menu__check {
+  color: var(--nb-c-success, #16a34a);
+}
+
+.nb-user-menu__panel .nb-user-menu__remove {
+  flex: none;
+}
+
+.nb-user-menu__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.3rem 1rem 0.15rem;
+  font-size: var(--nb-type-body-sm-size);
+  line-height: var(--nb-type-body-sm-line-height);
+  color: var(--nb-c-text-muted);
+  user-select: none;
+}
+
+.nb-user-menu__mark {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  display: block;
+}
+
+.nb-user-menu__brand-name {
+  font-weight: 600;
+  color: var(--nb-c-text);
+}
+
+.nb-user-menu__action--danger {
+  color: var(--nb-c-danger, #b91c1c);
+}
+.nb-user-menu__action--danger:hover {
+  background: rgba(239, 68, 68, 0.08);
+}"
+`;
