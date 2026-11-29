@@ -31,6 +31,10 @@ pageTabs: ['usage', 'code']
 
 Pass `accounts` when the product can enumerate the identities signed in on this browser: each one becomes a row, the current one is checked and inert, and the rest emit `switch`. Set `accountsUnknown` when that lookup failed, and the menu offers a generic **Switch account** action instead, so the identity provider can show its own chooser. Single-account products turn the whole section off with `:show-account-actions="false"`.
 
+## Signing out
+
+**Sign out** ends this product's session only, and it is always the first way out. A product whose server can do more can add **Sign out of this account everywhere** and **Sign out of all accounts** under it with `sign-out-scopes`. Without that prop the menu is exactly as it was. See [Signing out](/components/user-menu/code#signing-out).
+
 ## Placement
 
 `right-end` (the default) opens the panel to the right of the trigger, aligned to its bottom, for a rail-style sidebar. `top-start` opens it above and left-aligned, for a trigger sitting at the bottom of a wide sidebar or in a header.

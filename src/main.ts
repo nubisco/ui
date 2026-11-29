@@ -260,6 +260,7 @@ export type {
   IUserMenuAccount,
   TUserMenuPlacement,
   TUserMenuBrand,
+  TUserMenuSignOutScope,
   TUserMenuTrigger,
 } from './components/UserMenu.d'
 export { default as NbVideo } from './components/Video.vue'

@@ -39,6 +39,16 @@ type TUserMenuPlacement = 'right-end' | 'top-start'
  */
 type TUserMenuBrand = 'footer' | 'none'
 
+/**
+ * A sign-out wider than this product's own session.
+ *
+ * `'identity'` signs this account out everywhere: every product it is signed
+ * in to, on every device. `'everyone'` signs every account out of this
+ * browser. "Sign out" itself (this product only) is always there and is not
+ * one of these.
+ */
+type TUserMenuSignOutScope = 'identity' | 'everyone'
+
 interface IUserMenuProps {
   /** The identity the product is signed in as (header of the menu). */
   user: IUserMenuUser
@@ -87,6 +97,13 @@ interface IUserMenuProps {
    * Leave it unset for everyone else.
    */
   roleBadge?: string
+  /**
+   * The wider sign-outs this product supports, shown under "Sign out" in a
+   * fixed order (`'identity'`, then `'everyone'`) whatever order they are
+   * given in. Choosing one emits `sign-out-scope` with the scope. Leave it
+   * unset and the menu renders exactly as it did before this prop existed.
+   */
+  signOutScopes?: TUserMenuSignOutScope[]
   disabled?: boolean
 }
 
@@ -95,6 +112,7 @@ export {
   IUserMenuAccount,
   TUserMenuPlacement,
   TUserMenuBrand,
+  TUserMenuSignOutScope,
   TUserMenuTrigger,
   IUserMenuProps,
 }

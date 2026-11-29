@@ -58,6 +58,61 @@ Pass `role-badge` when the person is signed in with powers most people do not ha
 />
 ```
 
+## Signing out
+
+"Sign out" ends this product's session and nothing else. It is always there, it comes first, and it emits `sign-out` with no payload, exactly as before.
+
+A product whose server can end more than its own session can offer two wider sign-outs under it. Pass the ones it supports in `sign-out-scopes`:
+
+| Scope        | Entry                               | What the product does                                      |
+| ------------ | ----------------------------------- | ---------------------------------------------------------- |
+| `'identity'` | Sign out of this account everywhere | Signs this account out of every product and every device   |
+| `'everyone'` | Sign out of all accounts            | Signs every account on this browser out, not only this one |
+
+Choosing one closes the menu and emits `sign-out-scope` with the scope. The menu only asks: what each one means is the product's server's job, and an entry the server cannot honour should not be offered.
+
+<preview dir="col">
+  <NbUserMenu
+    :user="{ email: 'jose@nubisco.io', name: 'José Silva' }"
+    :sign-out-scopes="['identity', 'everyone']"
+    style="align-self: flex-end"
+  />
+</preview>
+
+```vue
+<script setup lang="ts">
+import type { TUserMenuSignOutScope } from '@nubisco/ui'
+
+async function signOutWider(scope: TUserMenuSignOutScope) {
+  // Guard it first: an NbConfirm with tone="danger" that says what ends.
+  const res = await fetch('/auth/logout', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ scope }),
+  })
+  // The server ends its own session and answers where Accord finishes the job.
+  const { signOutUrl } = await res.json()
+  window.location.assign(signOutUrl ?? '/login')
+}
+</script>
+
+<template>
+  <NbUserMenu
+    :user="user"
+    :sign-out-scopes="['identity', 'everyone']"
+    @sign-out="signOut()"
+    @sign-out-scope="signOutWider"
+  />
+</template>
+```
+
+- **Nothing changes until you ask.** Without `sign-out-scopes`, or with an empty list, the menu renders exactly as it did before the prop existed, markup and styles. A test pins that render.
+- **One order everywhere.** The entries always read narrowest first, `'identity'` then `'everyone'`, whatever order you pass. Pass one without the other if that is all the server supports.
+- **Guard them.** Both end sessions the person did not open here, so confirm with [`NbConfirm`](/components/confirm/usage) `tone="danger"` before acting, labelled with the verb ("Sign out everywhere"), as [action labels](/content/action-labels) asks for access and credentials. "Sign out" itself needs no guard.
+- **On a phone** the entries are ordinary menu rows in the same panel, so they keep its width cap and placement. A label that does not fit wraps inside the row.
+
+The labels translate under `userMenu.SIGN_OUT_IDENTITY` and `userMenu.SIGN_OUT_EVERYONE`. English and Portuguese ship built in.
+
 ## Product entries
 
 The default slot sits above the Profile / Sign out group, behind its own divider. It receives `close`, so a product entry can dismiss the menu as it navigates.
@@ -156,31 +211,33 @@ createI18n({
 
 ## Props
 
-| Prop                 | Type                         | Default       | Description                                                                                                              |
-| -------------------- | ---------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `user`               | `IUserMenuUser`              | (required)    | The identity the product is signed in as. `{ email, name?, picture? }`. See [Picture](#picture).                         |
-| `accounts`           | `IUserMenuAccount[]`         | —             | Identities signed in on this browser, rendered as an inline switch list.                                                 |
-| `accountsUnknown`    | `boolean`                    | `false`       | The identities could not be determined. Renders a generic "Switch account" action instead of the list.                   |
-| `showAccountActions` | `boolean`                    | `true`        | Hides the whole switch / add section for single-account products.                                                        |
-| `showProfile`        | `boolean`                    | `true`        | Hides the Profile entry when the product has no profile page.                                                            |
-| `brand`              | `'footer' \| 'none'`         | `'footer'`    | `'footer'` renders the non-interactive Accord lockup; `'none'` renders nothing.                                          |
-| `placement`          | `'right-end' \| 'top-start'` | `'right-end'` | Where the panel opens relative to the trigger.                                                                           |
-| `trigger`            | `'avatar' \| 'identity'`     | `'avatar'`    | `'identity'` follows the rail: a labelled row when expanded, the avatar alone when collapsed.                            |
-| `roleBadge`          | `string`                     | —             | A label for elevated powers ("Operator"). Rings the avatar and shows the label. See [Elevated powers](#elevated-powers). |
-| `showTheme`          | `boolean`                    | `false`       | Adds the built-in Appearance section bound to `useTheme()`. See [Appearance](#appearance).                               |
-| `disabled`           | `boolean`                    | `false`       | Renders the trigger inert.                                                                                               |
+| Prop                 | Type                           | Default       | Description                                                                                                              |
+| -------------------- | ------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `user`               | `IUserMenuUser`                | (required)    | The identity the product is signed in as. `{ email, name?, picture? }`. See [Picture](#picture).                         |
+| `accounts`           | `IUserMenuAccount[]`           | `undefined`   | Identities signed in on this browser, rendered as an inline switch list.                                                 |
+| `accountsUnknown`    | `boolean`                      | `false`       | The identities could not be determined. Renders a generic "Switch account" action instead of the list.                   |
+| `showAccountActions` | `boolean`                      | `true`        | Hides the whole switch / add section for single-account products.                                                        |
+| `showProfile`        | `boolean`                      | `true`        | Hides the Profile entry when the product has no profile page.                                                            |
+| `brand`              | `'footer' \| 'none'`           | `'footer'`    | `'footer'` renders the non-interactive Accord lockup; `'none'` renders nothing.                                          |
+| `placement`          | `'right-end' \| 'top-start'`   | `'right-end'` | Where the panel opens relative to the trigger.                                                                           |
+| `trigger`            | `'avatar' \| 'identity'`       | `'avatar'`    | `'identity'` follows the rail: a labelled row when expanded, the avatar alone when collapsed.                            |
+| `roleBadge`          | `string`                       | `undefined`   | A label for elevated powers ("Operator"). Rings the avatar and shows the label. See [Elevated powers](#elevated-powers). |
+| `showTheme`          | `boolean`                      | `false`       | Adds the built-in Appearance section bound to `useTheme()`. See [Appearance](#appearance).                               |
+| `signOutScopes`      | `('identity' \| 'everyone')[]` | `undefined`   | The wider sign-outs to offer under "Sign out". See [Signing out](#signing-out).                                          |
+| `disabled`           | `boolean`                      | `false`       | Renders the trigger inert.                                                                                               |
 
 ## Events
 
-| Event            | Payload   | Description                                               |
-| ---------------- | --------- | --------------------------------------------------------- |
-| `switch`         | `account` | An inline account row was chosen. The menu closes.        |
-| `remove`         | `account` | The x on an account row was clicked. The menu stays open. |
-| `switch-account` | —         | "Switch account" was chosen (accounts unknown).           |
-| `add-account`    | —         | "Use another account" was chosen.                         |
-| `profile`        | —         | The Profile entry was chosen.                             |
-| `sign-out`       | —         | Sign out was chosen.                                      |
-| `open` / `close` | —         | The panel opened or was dismissed.                        |
+| Event            | Payload   | Description                                                |
+| ---------------- | --------- | ---------------------------------------------------------- |
+| `switch`         | `account` | An inline account row was chosen. The menu closes.         |
+| `remove`         | `account` | The x on an account row was clicked. The menu stays open.  |
+| `switch-account` | none      | "Switch account" was chosen (accounts unknown).            |
+| `add-account`    | none      | "Use another account" was chosen.                          |
+| `profile`        | none      | The Profile entry was chosen.                              |
+| `sign-out`       | none      | Sign out (this product only) was chosen.                   |
+| `sign-out-scope` | `scope`   | A wider sign-out was chosen: `'identity'` or `'everyone'`. |
+| `open` / `close` | none      | The panel opened or was dismissed.                         |
 
 ## Slots
 

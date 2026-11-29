@@ -208,6 +208,22 @@
             <NbIcon name="sign-out" size="sm" />
             {{ t('userMenu.SIGN_OUT') }}
           </button>
+          <button
+            v-for="scope in widerSignOuts"
+            :key="scope"
+            type="button"
+            role="menuitem"
+            class="nb-user-menu__action nb-user-menu__action--danger"
+            :data-scope="scope"
+            @click="onSignOutScope(scope)"
+          >
+            <NbIcon
+              :name="scope === 'identity' ? 'globe' : 'users-three'"
+              size="sm"
+              :style="KEEP_ICON_WIDTH"
+            />
+            {{ t(SIGN_OUT_KEYS[scope]) }}
+          </button>
 
           <template v-if="props.brand !== 'none'">
             <div class="nb-user-menu__divider" role="separator" />
@@ -253,7 +269,11 @@ import NbButton from './Button.vue'
 import NbNubiscoMark from './NubiscoMark.vue'
 import NbRadio from './Radio.vue'
 import { useTheme, type TTheme } from '@/composables/useTheme.composable'
-import type { IUserMenuAccount, IUserMenuProps } from './UserMenu.d'
+import type {
+  IUserMenuAccount,
+  IUserMenuProps,
+  TUserMenuSignOutScope,
+} from './UserMenu.d'
 import { initialsOf } from '@/utils/initials.helper'
 
 // Resolution order per string: the host app's global catalog under
@@ -272,6 +292,8 @@ const BUILT_IN: Record<string, Record<string, string>> = {
     REMOVE_ACCOUNT: 'Sign this account out of this browser',
     PROFILE: 'Profile',
     SIGN_OUT: 'Sign out',
+    SIGN_OUT_IDENTITY: 'Sign out of this account everywhere',
+    SIGN_OUT_EVERYONE: 'Sign out of all accounts',
     APPEARANCE: 'Appearance',
     THEME_LIGHT: 'Light',
     THEME_DARK: 'Dark',
@@ -286,6 +308,8 @@ const BUILT_IN: Record<string, Record<string, string>> = {
     REMOVE_ACCOUNT: 'Terminar a sessão desta conta neste browser',
     PROFILE: 'Perfil',
     SIGN_OUT: 'Terminar sessão',
+    SIGN_OUT_IDENTITY: 'Terminar sessão desta conta em todo o lado',
+    SIGN_OUT_EVERYONE: 'Terminar sessão de todas as contas',
     APPEARANCE: 'Aspeto',
     THEME_LIGHT: 'Claro',
     THEME_DARK: 'Escuro',
@@ -349,8 +373,29 @@ const props = withDefaults(defineProps<IUserMenuProps>(), {
   trigger: 'avatar',
   showTheme: false,
   roleBadge: undefined,
+  signOutScopes: undefined,
   disabled: false,
 })
+
+// The wider sign-outs sit under "Sign out", which stays first because it is
+// the one people mean. Only the scopes the product asked for render, so a
+// product that sets none gets exactly the menu it had (the template carries no
+// comment for them either: dev builds keep template comments, and the pinned
+// render in UserMenu.default.test.ts would see one). One fixed order whatever
+// order the product gave, so the menu reads the same everywhere: narrowest
+// first.
+const SIGN_OUT_ORDER: TUserMenuSignOutScope[] = ['identity', 'everyone']
+const SIGN_OUT_KEYS: Record<TUserMenuSignOutScope, string> = {
+  identity: 'userMenu.SIGN_OUT_IDENTITY',
+  everyone: 'userMenu.SIGN_OUT_EVERYONE',
+}
+// A long label wraps on a narrow panel, and a wrapping row shrank its icon,
+// which pulled the label out of line with the rows above it. Set inline, on
+// these rows only, so the stylesheet every product already loads is unchanged.
+const KEEP_ICON_WIDTH = { flex: 'none' }
+const widerSignOuts = computed(() =>
+  SIGN_OUT_ORDER.filter((scope) => props.signOutScopes?.includes(scope)),
+)
 
 // The rail's variant, as NbShell provides it. Absent outside a shell, where an
 // identity trigger has no rail to follow and shows the row.
@@ -430,6 +475,8 @@ const emit = defineEmits<{
   'add-account': []
   profile: []
   'sign-out': []
+  /** A wider sign-out was chosen. Only offered for `signOutScopes`. */
+  'sign-out-scope': [scope: TUserMenuSignOutScope]
   open: []
   close: []
 }>()
@@ -528,6 +575,11 @@ function onProfile() {
 function onSignOut() {
   close()
   emit('sign-out')
+}
+
+function onSignOutScope(scope: TUserMenuSignOutScope) {
+  close()
+  emit('sign-out-scope', scope)
 }
 
 function onDocumentClick(event: MouseEvent) {
