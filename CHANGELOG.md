@@ -1,3 +1,10 @@
+# [5.70.0](https://github.com/nubisco/ui/compare/v5.69.4...v5.70.0) (2026-11-29)
+
+
+### Features
+
+* **user-menu:** opt-in sign-outs for this account everywhere and for all accounts ([#28](https://github.com/nubisco/ui/issues/28)) ([8c71d39](https://github.com/nubisco/ui/commit/8c71d3994eba03031c3dcbb10553f5c4d9639685))
+
 ## [5.69.4](https://github.com/nubisco/ui/compare/v5.69.3...v5.69.4) (2026-11-28)
 
 
