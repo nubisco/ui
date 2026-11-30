@@ -1,3 +1,10 @@
+# [5.71.0](https://github.com/nubisco/ui/compare/v5.70.0...v5.71.0) (2026-11-30)
+
+
+### Features
+
+* **app-icon:** NbAppIcon, an app's icon in a tile or its initials ([c2da4a1](https://github.com/nubisco/ui/commit/c2da4a1e21871ab000448e7923d9997772f116d5))
+
 # [5.70.0](https://github.com/nubisco/ui/compare/v5.69.4...v5.70.0) (2026-11-29)
 
 
