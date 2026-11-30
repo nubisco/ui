@@ -13,6 +13,7 @@ export const COMPONENT_MANIFEST = {
   NbAiLabel: 'AiLabel',
   NbAiProvider: 'AiProvider',
   NbAiUsage: 'AiUsage',
+  NbAppIcon: 'AppIcon',
   NbAvatar: 'Avatar',
   NbBadge: 'Badge',
   NbBanner: 'Banner',

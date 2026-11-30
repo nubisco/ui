@@ -134,6 +134,8 @@ export type {
 } from './components/AiProvider.d'
 export { default as NbAiUsage } from './components/AiUsage.vue'
 export type { IAiUsageProps } from './components/AiUsage.d'
+export { default as NbAppIcon } from './components/AppIcon.vue'
+export type { IAppIconProps, TAppIconSize } from './components/AppIcon.d'
 export { default as NbBriefing } from './components/Briefing.vue'
 export type { IBriefingProps } from './components/Briefing.d'
 export { default as NbBriefingDestination } from './components/BriefingDestination.vue'

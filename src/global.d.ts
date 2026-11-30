@@ -6,6 +6,7 @@ import ActionGroup from './components/ActionGroup.vue'
 import AiLabel from './components/AiLabel.vue'
 import AiProvider from './components/AiProvider.vue'
 import AiUsage from './components/AiUsage.vue'
+import AppIcon from './components/AppIcon.vue'
 import Avatar from './components/Avatar.vue'
 import BackToTop from './components/BackToTop.vue'
 import Badge from './components/Badge.vue'
@@ -143,6 +144,7 @@ declare module 'vue' {
     NbAiLabel: typeof AiLabel
     NbAiProvider: typeof AiProvider
     NbAiUsage: typeof AiUsage
+    NbAppIcon: typeof AppIcon
     NbAvatar: typeof Avatar
     NbBackToTop: typeof BackToTop
     NbBadge: typeof Badge

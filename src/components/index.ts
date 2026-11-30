@@ -5,6 +5,7 @@ import NbActionGroup from './ActionGroup.vue'
 import NbAiLabel from './AiLabel.vue'
 import NbAiProvider from './AiProvider.vue'
 import NbAiUsage from './AiUsage.vue'
+import NbAppIcon from './AppIcon.vue'
 import NbAvatar from './Avatar.vue'
 import NbBadge from './Badge.vue'
 import NbBanner from './Banner.vue'
@@ -135,6 +136,7 @@ const components = {
   NbAiLabel,
   NbAiProvider,
   NbAiUsage,
+  NbAppIcon,
   NbAvatar,
   NbBadge,
   NbBanner,

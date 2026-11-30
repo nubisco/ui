@@ -337,6 +337,7 @@ Most component libraries impose styling opinions that are hard to override. Nubi
 
 | Component               | Description                                                                                             |
 | :---------------------- | :------------------------------------------------------------------------------------------------------ |
+| `NbAppIcon`             | An app's icon in a tile, or its initials when it has none                                               |
 | `NbBadge`               | Status badge/pill with 7 colour variants                                                                |
 | `NbIcon`                | SVG icon component with virtual module loader                                                           |
 | `NbJsonTree`            | Collapsible JSON tree viewer                                                                            |
