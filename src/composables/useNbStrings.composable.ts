@@ -105,6 +105,12 @@ export interface INbStrings {
   searchPlaceholder: string
   // NbSelect `clearable`, when no `clearLabel` is passed
   selectClear: string
+  // NbAppUpdate. `product` is the app's name, when the product passed one.
+  appUpdateAvailable: (product?: string) => string
+  appUpdateAvailableHint: string
+  appUpdateBrokenTitle: (product?: string) => string
+  appUpdateBrokenBody: string
+  appUpdateRefresh: string
   // NbRating
   ratingLabel: string
   ratingValue: (value: number, max: number) => string
@@ -344,6 +350,16 @@ export const NB_DEFAULT_STRINGS: Readonly<INbStrings> = Object.freeze({
   searchLabel: 'Search',
   searchPlaceholder: 'Search',
   selectClear: 'Clear selection',
+  appUpdateAvailable: (product?: string) =>
+    product
+      ? `A new version of ${product} is available`
+      : 'A new version is available',
+  appUpdateAvailableHint: 'Refresh to get it.',
+  appUpdateBrokenTitle: (product?: string) =>
+    product ? `${product} has been updated` : 'This app has been updated',
+  appUpdateBrokenBody:
+    'Refresh to keep working. The page you were opening will open after the refresh.',
+  appUpdateRefresh: 'Refresh',
   ratingLabel: 'Rating',
   ratingValue: (value: number, max: number) => `${value} of ${max} stars`,
   ratingStars: (count: number) =>

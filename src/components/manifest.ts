@@ -90,6 +90,7 @@ export const COMPONENT_MANIFEST = {
   NbProgressBar: 'ProgressBar',
   NbRadio: 'Radio',
   NbRating: 'Rating',
+  NbAppUpdate: 'AppUpdate',
   NbSelect: 'Select',
   NbShell: 'Shell',
   NbSidebarBrand: 'SidebarBrand',

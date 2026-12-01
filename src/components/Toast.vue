@@ -29,6 +29,7 @@
       </NbButton>
     </div>
     <NbCloseButton
+      v-if="dismissible"
       class="nb-toast__close"
       :label="closeLabel ?? nbStrings.close"
       @click="emit('close')"
@@ -99,6 +100,12 @@ const props = withDefaults(
      */
     closeLabel?: string
     /**
+     * Draw the close button. Default true. `false` is for news that stays
+     * until the person acts on it, such as `NbAppUpdate`'s "a new version is
+     * available": pair it with a `cta`, or there is no way to act.
+     */
+    dismissible?: boolean
+    /**
      * `true` when a host owns the clock. The toast then runs no timer of its
      * own and takes its pause state from `paused`, so a whole stack can stop
      * together instead of each item counting down on its own.
@@ -118,6 +125,7 @@ const props = withDefaults(
     ariaLive: undefined,
     statusLabel: undefined,
     closeLabel: undefined,
+    dismissible: true,
     managed: false,
     paused: false,
     cycle: 0,

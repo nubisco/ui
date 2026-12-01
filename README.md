@@ -304,11 +304,12 @@ Most component libraries impose styling opinions that are hard to override. Nubi
 
 ### Layout
 
-| Component | Description                                               |
-| :-------- | :-------------------------------------------------------- |
-| `NbGrid`  | Responsive flexbox grid system with breakpoints           |
-| `NbPanel` | Surface container with configurable background and border |
-| `NbModal` | Dialog overlay with focus trap and backdrop               |
+| Component     | Description                                                                             |
+| :------------ | :-------------------------------------------------------------------------------------- |
+| `NbGrid`      | Responsive flexbox grid system with breakpoints                                         |
+| `NbPanel`     | Surface container with configurable background and border                               |
+| `NbModal`     | Dialog overlay with focus trap and backdrop                                             |
+| `NbAppUpdate` | Tells an open tab a new version is deployed, and asks for a refresh when the tab breaks |
 
 ### Form Controls
 

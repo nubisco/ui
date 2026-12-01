@@ -57,6 +57,7 @@ export const sidebar: DefaultTheme.SidebarItem[] = [
       { text: 'AI Briefings', link: '/components/ai-briefings/usage' },
       { text: 'AI Label', link: '/components/ai-label/usage' },
       { text: 'App Icon', link: '/components/app-icon/usage' },
+      { text: 'App Update', link: '/components/app-update/usage' },
       { text: 'Avatar', link: '/components/avatar/usage' },
       { text: 'Back To Top', link: '/components/back-to-top/usage' },
       { text: 'Badge', link: '/components/badge/usage' },

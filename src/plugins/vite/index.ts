@@ -6,6 +6,7 @@ import { Components } from './vendor.js'
 import { COMPONENT_MANIFEST } from '../../components/manifest.js'
 import { nubiscoGlyphs, type IGlyphOptions } from './glyphs.js'
 import { nubiscoImports, PROGRAMMATIC_MOUNTS } from './imports.js'
+import { nubiscoAppVersion, type IAppVersionOptions } from './appVersion.js'
 
 /**
  * Compile-time resolution for `@nubisco/ui`.
@@ -83,6 +84,12 @@ export interface INubiscoUIOptions {
         /** Every flag module. Defaults to false: few apps show flags. */
         flags?: boolean
       }
+  /**
+   * Stamp the build's id into `index.html` and write `version.json`, so
+   * `NbAppUpdate` can tell an open tab that a newer version is deployed.
+   * Defaults to true. Pass `false` to skip, or an object to choose the id.
+   */
+  appVersion?: boolean | IAppVersionOptions
   /**
    * Where the built library lives. Only the library's own build sets this.
    */
@@ -308,9 +315,17 @@ export function nubiscoUI(options: INubiscoUIOptions = {}): Plugin[] {
     }
   }
 
+  if (options.appVersion !== false) {
+    plugins.push(
+      nubiscoAppVersion(
+        typeof options.appVersion === 'object' ? options.appVersion : {},
+      ),
+    )
+  }
+
   return plugins
 }
 
-export { nubiscoGlyphs }
-export type { IGlyphOptions }
+export { nubiscoGlyphs, nubiscoAppVersion }
+export type { IGlyphOptions, IAppVersionOptions }
 export default nubiscoUI

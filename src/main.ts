@@ -555,6 +555,11 @@ export type { IRadioOption, IRadioProps } from './components/Radio.d'
 export { ERadioDirection } from './components/Radio.d'
 export { default as NbRating } from './components/Rating.vue'
 export type { IRatingProps, TRatingSize } from './components/Rating.d'
+export { default as NbAppUpdate } from './components/AppUpdate.vue'
+export type {
+  IAppUpdateProps,
+  TAppUpdatePlacement,
+} from './components/AppUpdate.d'
 export { default as NbNotificationCenter } from './components/NotificationCenter.vue'
 export type {
   INotificationItem,
@@ -814,6 +819,17 @@ export {
 } from './composables/useConfirm.composable'
 export type { TConfirmFn } from './composables/useConfirm.composable'
 export { useWalkthrough } from './composables/useWalkthrough.composable'
+export {
+  useAppUpdate,
+  isChunkLoadError,
+  resetAppUpdate,
+} from './composables/useAppUpdate.composable'
+export type {
+  TAppUpdateState,
+  IAppUpdateOptions,
+  IAppUpdateRouter,
+  IAppUpdateRoute,
+} from './composables/useAppUpdate.composable'
 export {
   useReducedMotion,
   prefersReducedMotion,
