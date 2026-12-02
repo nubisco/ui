@@ -324,6 +324,7 @@ Most component libraries impose styling opinions that are hard to override. Nubi
 | `NbSlider`      | Range slider with single value and range modes                                     |
 | `NbCodeInput`   | One-time or device code input, segmented slots over one native field               |
 | `NbRating`      | Star rating, read only or as a radio group input, clearable                        |
+| `NbColorPicker` | Any color, by hue, saturation and lightness, hex, or preset swatches               |
 | `NbColorStrip`  | Color strip with single/multi-select                                               |
 
 ### Actions

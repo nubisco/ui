@@ -111,6 +111,16 @@ export interface INbStrings {
   appUpdateBrokenTitle: (product?: string) => string
   appUpdateBrokenBody: string
   appUpdateRefresh: string
+  // NbColorPicker
+  colorPickerLabel: string
+  colorPickerHue: string
+  colorPickerSaturation: string
+  colorPickerLightness: string
+  colorPickerHex: string
+  colorPickerInvalid: string
+  colorPickerSwatches: string
+  colorPickerDegrees: (value: number) => string
+  colorPickerPercent: (value: number) => string
   // NbRating
   ratingLabel: string
   ratingValue: (value: number, max: number) => string
@@ -360,6 +370,15 @@ export const NB_DEFAULT_STRINGS: Readonly<INbStrings> = Object.freeze({
   appUpdateBrokenBody:
     'Refresh to keep working. The page you were opening will open after the refresh.',
   appUpdateRefresh: 'Refresh',
+  colorPickerLabel: 'Color',
+  colorPickerHue: 'Hue',
+  colorPickerSaturation: 'Saturation',
+  colorPickerLightness: 'Lightness',
+  colorPickerHex: 'Hex',
+  colorPickerInvalid: 'Enter a color as # and six hex digits, like #5c35c4.',
+  colorPickerSwatches: 'Preset colors',
+  colorPickerDegrees: (value: number) => `${value} degrees`,
+  colorPickerPercent: (value: number) => `${value}%`,
   ratingLabel: 'Rating',
   ratingValue: (value: number, max: number) => `${value} of ${max} stars`,
   ratingStars: (count: number) =>
