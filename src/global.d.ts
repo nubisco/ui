@@ -92,6 +92,7 @@ import PageLayout from './components/PageLayout.vue'
 import Pagination from './components/Pagination.vue'
 import Panel from './components/Panel.vue'
 import PieChart from './components/Charts/PieChart.vue'
+import Popover from './components/Popover.vue'
 import PrimaryActionScope from './components/PrimaryActionScope.vue'
 import ProgressBar from './components/ProgressBar.vue'
 import Radio from './components/Radio.vue'
@@ -231,6 +232,7 @@ declare module 'vue' {
     NbPagination: typeof Pagination
     NbPanel: typeof Panel
     NbPieChart: typeof PieChart
+    NbPopover: typeof Popover
     NbPrimaryActionScope: typeof PrimaryActionScope
     NbProgressBar: typeof ProgressBar
     NbRadio: typeof Radio

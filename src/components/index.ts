@@ -80,6 +80,7 @@ import NbOverflowMenu from './OverflowMenu.vue'
 import NbLayer from './Layer.vue'
 import NbPanel from './Panel.vue'
 import NbPieChart from './Charts/PieChart.vue'
+import NbPopover from './Popover.vue'
 import NbProgressBar from './ProgressBar.vue'
 import NbRadio from './Radio.vue'
 import NbRating from './Rating.vue'
@@ -211,6 +212,7 @@ const components = {
   NbLayer,
   NbPanel,
   NbPieChart,
+  NbPopover,
   NbProgressBar,
   NbRadio,
   NbRating,

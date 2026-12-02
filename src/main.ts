@@ -460,6 +460,13 @@ export { default as NbPanel } from './components/Panel.vue'
 export type { IPanelProps, THeadingLevel } from './components/Panel.d'
 export { default as NbPieChart } from './components/Charts/PieChart.vue'
 export type { IPieChartProps } from './components/Charts/PieChart.d'
+export { default as NbPopover } from './components/Popover.vue'
+export type {
+  IPopoverProps,
+  IPopoverTriggerSlotProps,
+  TPopoverAlign,
+  TPopoverPlacement,
+} from './components/Popover.d'
 export { default as NbShell } from './components/Shell.vue'
 export type {
   IShellProps,

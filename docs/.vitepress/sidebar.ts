@@ -146,6 +146,7 @@ export const sidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Page Layout', link: '/components/page-layout/usage' },
       { text: 'Pagination', link: '/components/pagination/usage' },
       { text: 'Panel', link: '/components/panel/usage' },
+      { text: 'Popover', link: '/components/popover/usage' },
       { text: 'Progress Bar', link: '/components/progress-bar/usage' },
       { text: 'Radio', link: '/components/radio/usage' },
       { text: 'Rating', link: '/components/rating/usage' },

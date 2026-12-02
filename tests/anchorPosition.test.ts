@@ -93,4 +93,111 @@ describe('placeAnchored', () => {
     })
     expect(placement.top).toBe(400 + 20 + 24)
   })
+
+  describe('align', () => {
+    it('centres by default, exactly as before the option existed', () => {
+      const a = placeAnchored(rect(400, 480), floating, {
+        side: 'bottom',
+        viewport,
+      })
+      const b = placeAnchored(rect(400, 480), floating, {
+        side: 'bottom',
+        align: 'center',
+        viewport,
+      })
+      expect(b).toEqual(a)
+    })
+
+    it('start lines up the leading edges', () => {
+      const bottom = placeAnchored(rect(400, 480), floating, {
+        side: 'bottom',
+        align: 'start',
+        viewport,
+      })
+      expect(bottom.left).toBe(480)
+      const right = placeAnchored(rect(400, 480), floating, {
+        side: 'right',
+        align: 'start',
+        viewport,
+      })
+      expect(right.top).toBe(400)
+    })
+
+    it('end lines up the trailing edges', () => {
+      const bottom = placeAnchored(rect(400, 480), floating, {
+        side: 'bottom',
+        align: 'end',
+        viewport,
+      })
+      // anchor right edge 520, surface 200 wide
+      expect(bottom.left).toBe(320)
+      const left = placeAnchored(rect(400, 480), floating, {
+        side: 'left',
+        align: 'end',
+        viewport,
+      })
+      // anchor bottom edge 420, surface 100 tall
+      expect(left.top).toBe(320)
+    })
+
+    it('start keeps the side for an anchor near the left edge, where a centred one flips', () => {
+      const centred = placeAnchored(rect(400, 20), floating, {
+        side: 'bottom',
+        viewport,
+      })
+      expect(centred.side).not.toBe('bottom')
+      const start = placeAnchored(rect(400, 20), floating, {
+        side: 'bottom',
+        align: 'start',
+        viewport,
+      })
+      expect(start.side).toBe('bottom')
+      expect(start.left).toBe(20)
+    })
+
+    it('still flips and clamps with an alignment', () => {
+      const placement = placeAnchored(rect(760, 480), floating, {
+        side: 'bottom',
+        align: 'start',
+        viewport,
+      })
+      expect(placement.side).toBe('top')
+      expect(placement.left).toBe(480)
+    })
+  })
+
+  describe('shift', () => {
+    it('is off by default: a side that overflows on its cross axis is abandoned', () => {
+      const placement = placeAnchored(rect(760, 900), floating, {
+        side: 'bottom',
+        align: 'start',
+        viewport,
+      })
+      expect(placement.side).toBe('bottom')
+    })
+
+    it('flips on the main axis only, and slides along the edge to stay on screen', () => {
+      // Bottom right corner: no room below, and a start-aligned surface runs
+      // past the right edge. It opens above, moved inwards.
+      const placement = placeAnchored(rect(760, 900), floating, {
+        side: 'bottom',
+        align: 'start',
+        shift: true,
+        viewport,
+      })
+      expect(placement.side).toBe('top')
+      expect(placement.top).toBe(760 - 100 - 8)
+      expect(placement.left).toBe(1000 - 200 - 12)
+    })
+
+    it('keeps the side for a centred surface near the left edge', () => {
+      const placement = placeAnchored(rect(400, 20), floating, {
+        side: 'bottom',
+        shift: true,
+        viewport,
+      })
+      expect(placement.side).toBe('bottom')
+      expect(placement.left).toBe(12)
+    })
+  })
 })
