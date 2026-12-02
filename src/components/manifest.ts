@@ -47,6 +47,7 @@ export const COMPONENT_MANIFEST = {
   NbDragHandle: 'DragHandle',
   NbEmptyState: 'EmptyState',
   NbReorderList: 'ReorderList',
+  NbColorPicker: 'ColorPicker',
   NbColorStrip: 'ColorStrip',
   NbDataTable: 'DataTable',
   NbPagination: 'Pagination',
