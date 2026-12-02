@@ -1,3 +1,10 @@
+# [5.73.0](https://github.com/nubisco/ui/compare/v5.72.1...v5.73.0) (2026-12-02)
+
+
+### Features
+
+* **popover:** NbPopover, a non-modal dialog anchored to its trigger ([#32](https://github.com/nubisco/ui/issues/32)) ([cbf5ff4](https://github.com/nubisco/ui/commit/cbf5ff4a800e8b7b230386917f6cb74393d050d2))
+
 ## [5.72.1](https://github.com/nubisco/ui/compare/v5.72.0...v5.72.1) (2026-12-02)
 
 
