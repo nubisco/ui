@@ -11,6 +11,15 @@
 
 export type TAnchorSide = 'top' | 'bottom' | 'left' | 'right'
 
+/**
+ * Where the surface sits along the anchor's edge. `start` lines up the
+ * surface's leading edge with the anchor's (its left for `top` and `bottom`,
+ * its top for `left` and `right`), `end` the trailing edges, and `center`
+ * centres the two on each other. Physical, not logical: a caller in a
+ * right-to-left page swaps `start` and `end` before it asks.
+ */
+export type TAnchorAlign = 'start' | 'center' | 'end'
+
 /** The subset of DOMRect this module needs. Any DOMRect satisfies it. */
 export interface IAnchorRect {
   top: number
@@ -27,6 +36,17 @@ export interface IAnchorSize {
 export interface IAnchorOptions {
   /** Preferred side. Flipped only when it does not fit. */
   side: TAnchorSide
+  /** Alignment along the anchor's edge. `center` when omitted. */
+  align?: TAnchorAlign
+  /**
+   * Decide whether a side fits on its main axis only, and slide the surface
+   * along the anchor's edge to keep it on screen. Off by default, where a
+   * side that overflows on either axis is abandoned for the next one. A
+   * surface wider than its anchor (a panel under a button near the edge)
+   * wants this: it stays below its trigger, moved inwards, rather than
+   * jumping to the trigger's side.
+   */
+  shift?: boolean
   /** Distance between the anchor edge and the floating surface. */
   gap?: number
   /** Minimum distance kept between the surface and the viewport edge. */
@@ -70,20 +90,31 @@ function placeFor(
   anchor: IAnchorRect,
   floating: IAnchorSize,
   gap: number,
+  align: TAnchorAlign = 'center',
 ): { top: number; left: number } {
-  const centerX = anchor.left + anchor.width / 2 - floating.width / 2
-  const centerY = anchor.top + anchor.height / 2 - floating.height / 2
+  const crossX =
+    align === 'start'
+      ? anchor.left
+      : align === 'end'
+        ? anchor.left + anchor.width - floating.width
+        : anchor.left + anchor.width / 2 - floating.width / 2
+  const crossY =
+    align === 'start'
+      ? anchor.top
+      : align === 'end'
+        ? anchor.top + anchor.height - floating.height
+        : anchor.top + anchor.height / 2 - floating.height / 2
 
   switch (side) {
     case 'top':
-      return { top: anchor.top - floating.height - gap, left: centerX }
+      return { top: anchor.top - floating.height - gap, left: crossX }
     case 'bottom':
-      return { top: anchor.top + anchor.height + gap, left: centerX }
+      return { top: anchor.top + anchor.height + gap, left: crossX }
     case 'left':
-      return { top: centerY, left: anchor.left - floating.width - gap }
+      return { top: crossY, left: anchor.left - floating.width - gap }
     case 'right':
     default:
-      return { top: centerY, left: anchor.left + anchor.width + gap }
+      return { top: crossY, left: anchor.left + anchor.width + gap }
   }
 }
 
@@ -93,22 +124,29 @@ function fits(
   floating: IAnchorSize,
   inset: number,
   viewport: IAnchorSize,
+  mainAxisOf: TAnchorSide | null = null,
 ): boolean {
-  return (
-    left >= inset &&
-    top >= inset &&
-    left + floating.width <= viewport.width - inset &&
-    top + floating.height <= viewport.height - inset
-  )
+  const fitsX = left >= inset && left + floating.width <= viewport.width - inset
+  const fitsY = top >= inset && top + floating.height <= viewport.height - inset
+  if (mainAxisOf === 'top' || mainAxisOf === 'bottom') return fitsY
+  if (mainAxisOf === 'left' || mainAxisOf === 'right') return fitsX
+  return fitsX && fitsY
 }
 
 export function placeAnchored(
   anchor: IAnchorRect,
   floating: IAnchorSize,
-  { side, gap = 8, inset = 12, viewport }: IAnchorOptions,
+  {
+    side,
+    align = 'center',
+    shift = false,
+    gap = 8,
+    inset = 12,
+    viewport,
+  }: IAnchorOptions,
 ): IAnchorPlacement {
   let chosen = side
-  let placed = placeFor(side, anchor, floating, gap)
+  let placed = placeFor(side, anchor, floating, gap, align)
 
   // Zero-size floating surfaces show up on the first frame, before layout has
   // measured them. Flipping on those numbers would pick a side at random, so
@@ -116,11 +154,27 @@ export function placeAnchored(
   if (
     floating.width > 0 &&
     floating.height > 0 &&
-    !fits(placed.top, placed.left, floating, inset, viewport)
+    !fits(
+      placed.top,
+      placed.left,
+      floating,
+      inset,
+      viewport,
+      shift ? side : null,
+    )
   ) {
     for (const candidate of FALLBACK_ORDER[side]) {
-      const next = placeFor(candidate, anchor, floating, gap)
-      if (fits(next.top, next.left, floating, inset, viewport)) {
+      const next = placeFor(candidate, anchor, floating, gap, align)
+      if (
+        fits(
+          next.top,
+          next.left,
+          floating,
+          inset,
+          viewport,
+          shift ? candidate : null,
+        )
+      ) {
         chosen = candidate
         placed = next
         break

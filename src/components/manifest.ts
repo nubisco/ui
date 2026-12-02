@@ -87,6 +87,7 @@ export const COMPONENT_MANIFEST = {
   NbLayer: 'Layer',
   NbPanel: 'Panel',
   NbPieChart: 'Charts/PieChart',
+  NbPopover: 'Popover',
   NbProgressBar: 'ProgressBar',
   NbRadio: 'Radio',
   NbRating: 'Rating',
