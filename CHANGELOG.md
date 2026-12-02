@@ -1,3 +1,10 @@
+# [5.72.0](https://github.com/nubisco/ui/compare/v5.71.0...v5.72.0) (2026-12-02)
+
+
+### Features
+
+* **app-update:** NbAppUpdate, tell an open tab a new version is deployed ([ad0c9eb](https://github.com/nubisco/ui/commit/ad0c9ebb072fc30819c629eac9b65514ecd4f1aa))
+
 # [5.71.0](https://github.com/nubisco/ui/compare/v5.70.0...v5.71.0) (2026-11-30)
 
 
