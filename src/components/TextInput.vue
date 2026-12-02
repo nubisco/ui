@@ -787,9 +787,13 @@ const wrapperClasses = computed(() => ({
   // negative margins: the wrapper, the text and everything around them stay
   // where they were, and a tap just above or below the drawn field lands in
   // it. A field already 44px or taller is left alone (both terms clamp to
-  // its own height). The highlight overlay is not covered yet: its mirror
+  // its own height). The xs size is left out (Jose, 2026-12-02): on a phone
+  // its 16px text overflows its 23px box, and a taller box re-centres the text
+  // 1px higher, so growing it would move a pixel. It keeps its small target.
+  // e2e/text-input-touch.spec.ts holds every field to the same pixels. The highlight overlay is not covered yet: its mirror
   // centres text by line-height and has to be measured first.
-  &:not(.nb-text-input--multiline) .nb-text-input__field {
+  &:not(.nb-text-input--multiline):not(.nb-text-input--xs)
+    .nb-text-input__field {
     @include bp.phone-touch {
       height: max(44px, var(--nb-text-input-inner-h));
       margin-block: min(0px, calc((var(--nb-text-input-inner-h) - 44px) / 2));

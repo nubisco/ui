@@ -72,7 +72,14 @@ test.describe('on a phone touch screen', () => {
       const wrapper = input.locator(WRAPPER)
       const own = (await input.boundingBox())!.height
       // Grown to 44px, or left alone when it was already that tall.
-      expect(before[i].h).toBeCloseTo(Math.max(44, own), 0)
+      // xs is left out on purpose (TextInput.vue): it keeps its own height.
+      const xs = await input.evaluate(
+        (el) => !!el.closest('.nb-text-input--xs'),
+      )
+      expect(before[i].h, `field ${i}: its height`).toBeCloseTo(
+        xs ? own : Math.max(44, own),
+        0,
+      )
       expect(await pageBox(wrapper), `field ${i}: its box`).toEqual(
         before[i].box,
       )
