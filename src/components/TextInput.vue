@@ -568,6 +568,7 @@ const wrapperClasses = computed(() => ({
 <style scoped lang="scss">
 @use '../styles/logic/touch' as touch;
 @use '../styles/logic/field' as field;
+@use '../styles/variables/breakpoints' as bp;
 
 .nb-text-input {
   font-family: var(--nb-font-family-sans);
@@ -775,6 +776,23 @@ const wrapperClasses = computed(() => ({
     }
     &:read-only {
       cursor: default;
+    }
+  }
+
+  // On a phone touch screen a single-line field takes a 44px tap, and moves no
+  // pixel. Every field size is under 44px there (39px at md), and the
+  // invisible box NbButton uses cannot work here: a tap on a pseudo-element
+  // never focuses the input. So the input itself, transparent and with its
+  // text centred, grows to 44px and gives the difference back with equal
+  // negative margins: the wrapper, the text and everything around them stay
+  // where they were, and a tap just above or below the drawn field lands in
+  // it. A field already 44px or taller is left alone (both terms clamp to
+  // its own height). The highlight overlay is not covered yet: its mirror
+  // centres text by line-height and has to be measured first.
+  &:not(.nb-text-input--multiline) .nb-text-input__field {
+    @include bp.phone-touch {
+      height: max(44px, var(--nb-text-input-inner-h));
+      margin-block: min(0px, calc((var(--nb-text-input-inner-h) - 44px) / 2));
     }
   }
 
