@@ -1,3 +1,11 @@
+## [5.72.1](https://github.com/nubisco/ui/compare/v5.72.0...v5.72.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **text-input:** a single-line field takes a 44px tap on a phone, and moves no pixel ([#29](https://github.com/nubisco/ui/issues/29)) ([65b2e5b](https://github.com/nubisco/ui/commit/65b2e5bd87f3e92d306e171b221c41c26aaed6b8)), closes [#123](https://github.com/nubisco/ui/issues/123) [#123](https://github.com/nubisco/ui/issues/123)
+* **text-input:** leave xs out of the phone touch area, so no pixel moves ([#31](https://github.com/nubisco/ui/issues/31)) ([95f279a](https://github.com/nubisco/ui/commit/95f279a3bb34d065adadf3582257ce3b1c4d851f)), closes [#29](https://github.com/nubisco/ui/issues/29)
+
 # [5.72.0](https://github.com/nubisco/ui/compare/v5.71.0...v5.72.0) (2026-12-02)
 
 
