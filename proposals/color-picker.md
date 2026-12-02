@@ -2,6 +2,10 @@
 
 Status: **proposal, waiting for Jose's approval. No code until it is approved.**
 
+An interactive preview of every mode below, built from the real `@nubisco/ui` 5.72.1
+components and tokens (with the proposed parts prototyped inside the preview only), is
+published separately for review. The decisions it settled are folded into this text.
+
 This replaces the `NbColorPicker` in this branch (PR #30), which Jose rejected on
 2026-12-02. It drew its own slider and worked in one place only. Once this design is
 approved, that code is deleted and the parts below are built in order, each as its own
@@ -82,8 +86,10 @@ valueText?: (value: number) => string  // fills aria-valuetext
 ```
 
 Both are general. `trackFill` serves hue, opacity or a temperature scale. `valueText`
-serves any slider whose number means something ("40 percent", "12 degrees"). When
-neither is set, `NbSlider` renders exactly as today, pixel for pixel.
+serves any slider whose number means something ("40 percent", "12 degrees"). With
+`trackFill` the track grows from 2px to 8px so the gradient can be read, and the filled
+segment is hidden because the gradient already shows the value. When neither is set,
+`NbSlider` renders exactly as today, pixel for pixel.
 
 ### Missing 3: `NbColorStrip` accessibility, without moving a pixel
 
@@ -94,13 +100,12 @@ screen reader hears "button, button, button". Proposed, all additive:
   "Colour #2f6fde". The null swatch is "No colour".
 - Single select becomes `role="radiogroup"` with `role="radio"` and `aria-checked`.
   Multi select keeps buttons with `aria-pressed`.
-- Arrow keys move between swatches through `useRovingFocus()`.
+- With the new `roving` prop, arrow keys (and Home, End) move between swatches through
+  `useRovingFocus()`, and the strip is one Tab stop.
 
-**Decision for Jose:** roving focus turns the strip into one Tab stop instead of one per
-swatch. That is the correct pattern, and it is also a behaviour change for every product
-using `NbColorStrip` today, Stagewright included. The safe option is a prop
-(`keyboard="roving"`, off by default) that the colour panel turns on. The clean option is
-to make it the default in a minor release with an upgrading note. I recommend the prop.
+**Decided by Jose on 2026-12-02:** arrow-key navigation is an opt-in prop, `roving`,
+off by default. Every product using `NbColorStrip` today, Stagewright included, keeps
+one Tab stop per swatch. `NbColorPanel` turns `roving` on.
 
 ## How Carbon approaches it
 
@@ -149,11 +154,15 @@ interface IColorPanelProps extends IDefaultProps {
   value. Moving a slider or typing a hex sets a custom value, and no swatch is checked.
   With `custom: false` the panel is just the swatch row. With no `swatches` it is just
   the free choice.
-- **Hue, saturation and lightness:** three `NbSlider`s with `showInput`, each painted
+- **Hue, saturation and lightness:** three `NbSlider`s, each painted
   with `trackFill` (the hue rainbow, then a grey-to-full saturation, then a
   black-to-white lightness through the current hue) and named with `valueText`
   ("Hue, 214 degrees"). The hex string is the source of truth, so rounding never changes
   a typed value.
+- **Sizes:** at `md` each slider has its number input and bounds (`showInput`,
+  `showBounds`). At `sm`, the size for popovers, menus and inspectors, they have neither:
+  in a 300px surface the number input left the track a few pixels wide, and the hex field
+  already gives exact entry.
 - **No 2D saturation square** in this version. It is hard to use by keyboard and
   screen reader, and three sliders do the same job. It can be proposed later as its own
   general part if a product needs it.
@@ -182,10 +191,15 @@ Width follows the form column. `size="sm"` is for inspectors and dense side pane
 
 ### 2. In a popover, from a field or a swatch button
 
-`NbColorPicker` is a form field, like `NbSelect`: label, helper, error and warning,
-`variant` default or fluid, sizes `xs` to `lg`. Its trigger shows a swatch and the hex
-value. It opens an `NbPopover` that holds an `NbColorPanel`, and passes its props
-through.
+`NbColorPicker` is a form field built on `NbTextInput`: label, helper, error and
+warning, sizes `xs` to `lg`. The field takes a hex value typed directly (normalised on
+Enter or blur, an error message when it is not a colour), shows the colour as its
+leading mark, and has a palette button in its actions that opens an `NbPopover` holding
+an `NbColorPanel` at `sm`. Its props pass through to the panel.
+
+Open item: `NbTextInput`'s fluid variant does not draw the leading mark or the actions
+today, so `NbColorPicker` ships with the default variant only. Fluid follows when
+`NbTextInput` supports both slots there.
 
 ```vue
 <NbColorPicker v-model="brand" label="Primary colour" :swatches="presets" />
@@ -193,13 +207,17 @@ through.
 
 ```
 Primary colour
-[■ #2f6fde              v]
+[■ #2f6fde          (palette)]
  ┌────────────────────────────┐
  │ [■][■][■][■][■][■][■][■]   │
- │ Hue        [===|========]  │
- │ Saturation [======|=====]  │
- │ Lightness  [====|=======]  │
- │ Hex        [#2f6fde     ]  │
+ │ Hue                        │
+ │ [=========|==============] │
+ │ Saturation                 │
+ │ [==============|=========] │
+ │ Lightness                  │
+ │ [=======|================] │
+ │ Hex                        │
+ │ [#2f6fde            ] [■]  │
  └────────────────────────────┘
 ```
 
@@ -209,7 +227,9 @@ general parts itself, with no new component:
 ```vue
 <NbPopover label="Label colour">
   <template #trigger="{ props }">
-    <NbButton v-bind="props" kind="ghost" :icon="swatchIcon" label="Label colour" />
+    <NbButton v-bind="props" variant="ghost" size="sm">
+      <span class="swatch" :style="{ background: labelColour }" /> Label colour
+    </NbButton>
   </template>
   <NbColorPanel v-model="labelColour" :swatches="presets" size="sm" />
 </NbPopover>
@@ -262,21 +282,22 @@ menu entries, Left and Right move between swatches, Enter or Space picks one.
 
 ## Keyboard and screen reader
 
-| Where         | Keys                                                                     | Announced                                                        |
-| ------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| Swatch row    | Tab enters, arrows move, Space or Enter picks                            | "Colour, radio group", "Blue, #2f6fde, checked, 3 of 8"          |
-| Each slider   | `NbSlider`'s keys: arrows by 1, Page Up/Down by 10, Home/End             | "Hue, slider, 214 degrees"                                       |
-| Hex field     | Type, Enter commits, Escape restores the last value                      | "Hex, edit text, #2f6fde", error read through `aria-describedby` |
-| Field trigger | Enter, Space or Down opens, Escape closes and refocuses                  | "Primary colour, #2f6fde, pop-up dialog, collapsed"              |
-| Popover       | Focus moves in on open, Tab past the end closes                          | "Primary colour, dialog"                                         |
-| Live value    | A polite live region reads the committed value once, not every drag step | "Colour #2f6fde"                                                 |
+| Where        | Keys                                                                                                  | Announced                                                                                            |
+| ------------ | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Swatch row   | Tab enters, arrows move, Space or Enter picks                                                         | "Colour, radio group", "Blue, #2f6fde, checked, 3 of 8"                                              |
+| Each slider  | `NbSlider`'s keys: arrows by 1, Page Up/Down by 10, Home/End                                          | "Hue, slider, 214 degrees"                                                                           |
+| Hex field    | Type, Enter commits, Escape restores the last value                                                   | "Hex, edit text, #2f6fde", error read through `aria-describedby`                                     |
+| Picker field | Type a hex, Enter commits. The palette button opens on Enter or Space, Escape closes and refocuses it | "Primary colour, edit text, #2f6fde", then "Choose primary colour, button, pop-up dialog, collapsed" |
+| Popover      | Focus moves in on open, Tab past the end closes                                                       | "Primary colour, dialog"                                                                             |
+| Live value   | A polite live region reads the committed value once, not every drag step                              | "Colour #2f6fde"                                                                                     |
 
 ## Phones
 
 - `NbColorPicker`'s popover is a bottom sheet over a dimmed page, as `NbDatePicker`'s
   calendar is. The panel fills the sheet's width.
-- In a menu, the menu is already a sheet on a phone. "Custom colour..." opens the panel
-  in the same sheet instead of a side submenu.
+- In a menu, the menu stays a menu (on a phone `NbMenu` caps its width to the screen,
+  it does not become a sheet). "Custom colour..." is an `NbMenuItem` there instead of a
+  side submenu: it closes the menu and opens the panel in an `NbPopover` bottom sheet.
 - Swatches, slider handles and the hex field get the fleet's 44px tap, through the one
   `usePhoneLayout()` signal and the `bp.phone-touch` mixin. The swatch row wraps.
 - Nothing on the desktop moves. The rules are scoped to the phone signal only.
@@ -302,7 +323,7 @@ colour per mode and shows the result, so it needs nothing extra from the panel.
 ## Order of work, after approval
 
 1. `NbSlider`: `trackFill` and `valueText` (additive, docs and tests).
-2. `NbColorStrip`: accessible names and states, roving focus per Jose's decision above.
+2. `NbColorStrip`: accessible names and states, and the opt-in `roving` prop.
 3. `NbPopover`: the general component, with its own docs page and phone sheet.
 4. `NbColorPanel` and `NbColorPicker`, docs for all three modes, and the PR #30 code
    removed.
