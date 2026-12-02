@@ -75,6 +75,12 @@ interface IPopoverProps {
   or the trigger closes it and returns focus to the trigger. Tab past the end closes it,
   like Carbon's Popover, so it never traps the page.
 - It registers its surface with `useMenuSurface()`, so it can open from inside a menu.
+- It paints through the surface API, like `NbDatePicker`'s calendar and
+  `NbFloatingToolbar`: `useSurfaceLayer({ overlay: true })` bound with `layerProps`, so it
+  pins to layer 3 and publishes that plane to whatever is slotted inside. Its CSS reads
+  `--nb-c-surface`, `--nb-c-border`, `--nb-c-text` and a shadow on `--nb-c-scrim`, with
+  `radius.surface(popover)` and the `motion.popover` enter. It never names a depth or a
+  colour.
 - On a phone it becomes a bottom sheet over a dimmed page, the way `NbDatePicker`'s
   calendar already does. The desktop does not move.
 
@@ -122,8 +128,11 @@ Carbon has no colour picker. It does have the parts, and the panel follows them:
   table.
 - **Focus:** the library's focus ring on every control, never a custom one. The swatch
   focus ring sits outside the swatch so it is visible on any colour.
-- **Layers:** the popover and menu sit on the next layer token up from their surface, as
-  `NbMenu` does today.
+- **Layers:** Carbon's layer model, through the library's surface API. The panel paints
+  no surface of its own and reads the contextual tokens of the plane it sits on
+  (`--nb-c-field-bg`, `--nb-c-border`, `--nb-c-border-strong`), so it is right inline on
+  any of layers 0 to 3. The popover is an overlay and pins to layer 3, as `NbMenu` and
+  `NbDatePicker` already do.
 - **Accessibility rules:** WCAG 1.4.11 (3:1 for the swatch outline and the slider
   handle), 1.4.1 (never colour alone: the hex value is always shown as text), 2.5.8
   (24px minimum target on desktop), and the fleet's 44px tap on phones.
@@ -304,9 +313,15 @@ menu entries, Left and Right move between swatches, Enter or Space picks one.
 
 ## Light and dark
 
-- Swatches show the chosen colour as is. A swatch too close to its surface (under 3:1)
-  gets a 1px outline from the existing `a11y-color()` helpers so it never disappears,
-  in either theme.
+- Swatches show the chosen colour as is, with a 1px inset outline in
+  `--nb-c-border-strong`. That token is per plane and already measured at 3:1 against
+  the plane it sits on, so no swatch ever disappears and no runtime contrast check is
+  needed. Measured in the preview: 3.31 to 3.35 on all four layers and in the popover,
+  in light, dark, and tinted dark.
+- Nothing in the picker has a literal colour or a `--nb-c-layer-N` token. Every value
+  comes from the plane, so tinted dark surfaces (`configureDarkSurfaces()`) and
+  increased contrast apply with no extra code. The preview runs themed as Accord
+  (engineers, tinted dark) and shows the panel on all four layers side by side.
 - The check mark on a selected swatch is black or white by contrast
   (`getContrastingColor()`, already in `NbColorStrip`).
 - Slider tracks are gradients and look the same in both themes. The handle keeps
