@@ -1,3 +1,10 @@
+# [5.75.0](https://github.com/nubisco/ui/compare/v5.74.0...v5.75.0) (2026-12-03)
+
+
+### Features
+
+* **color-panel:** NbColorPanel and NbColorPicker ([#34](https://github.com/nubisco/ui/issues/34)) ([8dc9183](https://github.com/nubisco/ui/commit/8dc9183a85dd04773451b3316e7ac120d8fe6c5d)), closes [#32](https://github.com/nubisco/ui/issues/32) [#33](https://github.com/nubisco/ui/issues/33)
+
 # [5.74.0](https://github.com/nubisco/ui/compare/v5.73.0...v5.74.0) (2026-12-03)
 
 
