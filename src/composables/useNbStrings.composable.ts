@@ -120,6 +120,16 @@ export interface INbStrings {
   // NbColorStrip: a swatch with no `label` is named by its colour value
   colorStripColor: (color: string) => string
   colorStripNoColor: string
+  // NbColorPanel: the slider and field names, and what the sliders read
+  colorPanelHue: string
+  colorPanelSaturation: string
+  colorPanelLightness: string
+  colorPanelHex: string
+  colorPanelDegrees: (value: number) => string
+  colorPanelPercent: (value: number) => string
+  colorPanelInvalidHex: string
+  // NbColorPicker: the palette button, named after the field
+  colorPickerChoose: (label?: string) => string
   // NbCodeInput
   codeInputLabel: string
   codeInputDigits: (count: number) => string
@@ -371,6 +381,16 @@ export const NB_DEFAULT_STRINGS: Readonly<INbStrings> = Object.freeze({
   ratingClear: 'Clear rating',
   colorStripColor: (color: string) => `Color ${color}`,
   colorStripNoColor: 'No color',
+  colorPanelHue: 'Hue',
+  colorPanelSaturation: 'Saturation',
+  colorPanelLightness: 'Lightness',
+  colorPanelHex: 'Hex',
+  colorPanelDegrees: (value: number) =>
+    pluralize(value, { one: '{count} degree', other: '{count} degrees' }),
+  colorPanelPercent: (value: number) => `${value} percent`,
+  colorPanelInvalidHex: 'Use six hex digits, for example #2f6fde.',
+  colorPickerChoose: (label?: string) =>
+    label ? `Choose ${label.toLowerCase()}` : 'Choose a color',
   codeInputLabel: 'Verification code',
   codeInputDigits: (count: number) =>
     pluralize(count, { one: '{count} digit', other: '{count} digits' }),

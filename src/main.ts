@@ -277,6 +277,13 @@ export type { IChipGroupItem, IChipGroupProps } from './components/ChipGroup.d'
 export { default as NbSwitch } from './components/Switch.vue'
 export type { ISwitchProps } from './components/Switch.d'
 export { ESwitchSize, ESwitchVariant } from './components/Switch.d'
+export { default as NbColorPanel } from './components/ColorPanel.vue'
+export type {
+  IColorPanelProps,
+  TColorPanelSize,
+} from './components/ColorPanel.d'
+export { default as NbColorPicker } from './components/ColorPicker.vue'
+export type { IColorPickerProps } from './components/ColorPicker.d'
 export { default as NbColorStrip } from './components/ColorStrip.vue'
 export type { IColorStripProps, IOption } from './components/ColorStrip.d'
 export { default as NbDataTable } from './components/DataTable.vue'

@@ -36,6 +36,8 @@ import NbCodeInput from '../src/components/CodeInput.vue'
 import NbSwitch from '../src/components/Switch.vue'
 import NbSlider from '../src/components/Slider.vue'
 import NbColorStrip from '../src/components/ColorStrip.vue'
+import NbColorPanel from '../src/components/ColorPanel.vue'
+import NbColorPicker from '../src/components/ColorPicker.vue'
 import NbTabs from '../src/components/Tabs.vue'
 import NbAccordion from '../src/components/Accordion.vue'
 import NbAccordionItem from '../src/components/AccordionItem.vue'
@@ -214,6 +216,51 @@ const cases: ICase[] = [
     render: () =>
       mount(NbColorStrip, {
         props: { onlyView: true, options: ['#2f6fde', '#dc2626'] },
+      }),
+  },
+  {
+    name: 'NbColorPanel, presets and free choice',
+    render: () =>
+      mount(NbColorPanel, {
+        props: {
+          label: 'Primary color',
+          modelValue: '#2f6fde',
+          swatches: [
+            { value: '#2f6fde', label: 'Blue' },
+            { value: '#da1e28', label: 'Red' },
+          ],
+        },
+      }),
+  },
+  {
+    name: 'NbColorPanel, sm, free choice only',
+    render: () =>
+      mount(NbColorPanel, {
+        props: { label: 'Fill', size: 'sm', modelValue: '#0f8a7e' },
+      }),
+  },
+  {
+    name: 'NbColorPanel, presets only, nullable',
+    render: () =>
+      mount(NbColorPanel, {
+        props: {
+          label: 'Color',
+          custom: false,
+          nullable: true,
+          modelValue: null,
+          swatches: ['#2f6fde', '#da1e28'],
+        },
+      }),
+  },
+  {
+    name: 'NbColorPicker',
+    render: () =>
+      mount(NbColorPicker, {
+        props: {
+          label: 'Primary color',
+          helper: 'Shown on your sign-in page.',
+          modelValue: '#2f6fde',
+        },
       }),
   },
   {
