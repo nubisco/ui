@@ -153,4 +153,25 @@ describe('NumberInput', () => {
     const wrapper = createWrapper({ size: 'sm' })
     expect(wrapper.classes()).toContain('nb-number-input--sm')
   })
+
+  it('puts ariaLabel and ariaLabelledby on the input, in both variants', () => {
+    for (const variant of ['default', 'fluid']) {
+      const wrapper = createWrapper({
+        variant,
+        ariaLabel: 'Gain',
+        ariaLabelledby: 'gain-label',
+      })
+      const input = wrapper.find('input')
+      expect(input.attributes('aria-label')).toBe('Gain')
+      expect(input.attributes('aria-labelledby')).toBe('gain-label')
+      expect(wrapper.attributes('aria-label')).toBeUndefined()
+      expect(wrapper.attributes('aria-labelledby')).toBeUndefined()
+    }
+  })
+
+  it('renders neither attribute when they are not given', () => {
+    const input = createWrapper().find('input')
+    expect(input.attributes('aria-label')).toBeUndefined()
+    expect(input.attributes('aria-labelledby')).toBeUndefined()
+  })
 })

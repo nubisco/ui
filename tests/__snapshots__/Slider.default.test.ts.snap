@@ -345,6 +345,154 @@ exports[`NbSlider default render > is unchanged: range with label 1`] = `
 </div>"
 `;
 
+exports[`NbSlider default render > is unchanged: range, fluid, disabled 1`] = `
+"<div data-IDe4654c2="" class="nb-slider nb-slider--md nb-slider--fluid nb-slider--range nb-slider--disabled">
+  <!-- DEFAULT variant: label above -->
+  <!--v-if-->
+  <!-- Field box: display:contents in default (passthrough), styled in fluid -->
+  <div data-IDe4654c2="" class="nb-slider__field-box">
+    <!-- FLUID variant: label inside the box -->
+    <div data-IDe4654c2="" class="nb-slider__inner-header"><label data-IDe4654c2="" id="slider-ID-label" class="nb-slider__inner-label">Window</label></div>
+    <div data-IDe4654c2="" class="nb-grid row align-center gap-sm nb-slider__row" tabindex="-1">
+      <!-- Range: low number input on the left -->
+      <div data-IDc8beedd="" data-IDe4654c2="" class="nb-number-input nb-number-input--default nb-number-input--sm nb-number-input--disabled nb-slider__input">
+        <!-- DEFAULT variant -->
+        <!--v-if-->
+        <div data-IDc8beedd="" class="nb-number-input__field-wrapper nb-number-input__field-wrapper--disabled"><input data-IDc8beedd="" id="number-input-ID" type="number" class="nb-number-input__field" placeholder="" min="0" max="90" step="1" disabled="">
+          <!--v-if-->
+          <!-- The steppers are for the pointer and touch. They are out of the
+             tab order, as in Carbon, because the arrow keys on the field
+             already step the value, and two extra stops per number field
+             only slow a keyboard user down. At a limit a stepper is
+             aria-disabled, which NbButton draws as disabled. -->
+          <div data-IDc8beedd="" class="nb-number-input__steppers"><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--sm nb-button--icon-only nb-number-input__stepper" disabled="" aria-label="Decrease" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon minus nb-button__icon" style="max-width: 16px; max-height: 16px; height: 16px; width: 16px;" id="icon-minus" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--sm nb-button--icon-only nb-number-input__stepper" disabled="" aria-label="Increase" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon plus nb-button__icon" style="max-width: 16px; max-height: 16px; height: 16px; width: 16px;" id="icon-plus" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button></div>
+        </div>
+        <!--v-if-->
+      </div><!-- Track area -->
+      <div data-IDe4654c2="" class="nb-grid col justify-end gap-xs grow nb-slider__track-area" tabindex="-1">
+        <!--
+            The bounds flank the track rather than sitting under its ends.
+
+            Underneath, they pushed the track to the full width of the row
+            while the number input beside it is inset by its own capsule, so
+            nothing lined up: the track ran past everything else on the line.
+            Inline, the track is shorter and its ends are the component's ends.
+          -->
+        <div data-IDe4654c2="" class="nb-slider__track-row"><span data-IDe4654c2="" class="nb-slider__track-label">0</span>
+          <div data-IDe4654c2="" class="nb-slider__track">
+            <!-- Filled segment -->
+            <div data-IDe4654c2="" class="nb-slider__track__fill" style="left: 10%; width: 80%;"></div><!-- Single handle (circle) -->
+            <!-- Range handles (triangles) -->
+            <div data-IDe4654c2="" class="nb-slider__track__handle nb-slider__track__handle--low" role="slider" tabindex="-1" aria-valuemin="0" aria-valuemax="90" aria-valuenow="10" aria-labelledby="slider-ID-label slider-ID-low" aria-disabled="true" style="left: 10%;"></div>
+            <div data-IDe4654c2="" class="nb-slider__track__handle nb-slider__track__handle--high" role="slider" tabindex="-1" aria-valuemin="10" aria-valuemax="100" aria-valuenow="90" aria-labelledby="slider-ID-label slider-ID-high" aria-disabled="true" style="left: 90%;"></div>
+            <div data-IDe4654c2="" class="nb-slider__tick"></div><span data-IDe4654c2="" id="slider-ID-low" class="nb-slider__sr-only"> Minimum </span><span data-IDe4654c2="" id="slider-ID-high" class="nb-slider__sr-only"> Maximum </span>
+          </div><span data-IDe4654c2="" class="nb-slider__track-label">100</span>
+        </div>
+      </div><!-- Single slider: number input on the right -->
+      <!-- Range: high number input on the right -->
+      <div data-IDc8beedd="" data-IDe4654c2="" class="nb-number-input nb-number-input--default nb-number-input--sm nb-number-input--disabled nb-slider__input">
+        <!-- DEFAULT variant -->
+        <!--v-if-->
+        <div data-IDc8beedd="" class="nb-number-input__field-wrapper nb-number-input__field-wrapper--disabled"><input data-IDc8beedd="" id="number-input-ID" type="number" class="nb-number-input__field" placeholder="" min="10" max="100" step="1" disabled="">
+          <!--v-if-->
+          <!-- The steppers are for the pointer and touch. They are out of the
+             tab order, as in Carbon, because the arrow keys on the field
+             already step the value, and two extra stops per number field
+             only slow a keyboard user down. At a limit a stepper is
+             aria-disabled, which NbButton draws as disabled. -->
+          <div data-IDc8beedd="" class="nb-number-input__steppers"><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--sm nb-button--icon-only nb-number-input__stepper" disabled="" aria-label="Decrease" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon minus nb-button__icon" style="max-width: 16px; max-height: 16px; height: 16px; width: 16px;" id="icon-minus" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--sm nb-button--icon-only nb-number-input__stepper" disabled="" aria-label="Increase" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon plus nb-button__icon" style="max-width: 16px; max-height: 16px; height: 16px; width: 16px;" id="icon-plus" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div><!-- /__field-box -->
+  <!-- Messages below -->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`NbSlider default render > is unchanged: range, no label 1`] = `
+"<div data-IDe4654c2="" class="nb-slider nb-slider--md nb-slider--default nb-slider--range">
+  <!-- DEFAULT variant: label above -->
+  <!--v-if-->
+  <!-- Field box: display:contents in default (passthrough), styled in fluid -->
+  <div data-IDe4654c2="" class="nb-slider__field-box">
+    <!-- FLUID variant: label inside the box -->
+    <!--v-if-->
+    <div data-IDe4654c2="" class="nb-grid row align-center gap-sm nb-slider__row" tabindex="-1">
+      <!-- Range: low number input on the left -->
+      <div data-IDc8beedd="" data-IDe4654c2="" class="nb-number-input nb-number-input--default nb-number-input--md nb-slider__input">
+        <!-- DEFAULT variant -->
+        <!--v-if-->
+        <div data-IDc8beedd="" class="nb-number-input__field-wrapper"><input data-IDc8beedd="" id="number-input-ID" type="number" class="nb-number-input__field" placeholder="" min="0" max="60" step="1">
+          <!--v-if-->
+          <!-- The steppers are for the pointer and touch. They are out of the
+             tab order, as in Carbon, because the arrow keys on the field
+             already step the value, and two extra stops per number field
+             only slow a keyboard user down. At a limit a stepper is
+             aria-disabled, which NbButton draws as disabled. -->
+          <div data-IDc8beedd="" class="nb-number-input__steppers"><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--md nb-button--icon-only nb-number-input__stepper" aria-label="Decrease" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon minus nb-button__icon" style="max-width: 20px; max-height: 20px; height: 20px; width: 20px;" id="icon-minus" width="20px" height="20px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--md nb-button--icon-only nb-number-input__stepper" aria-label="Increase" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon plus nb-button__icon" style="max-width: 20px; max-height: 20px; height: 20px; width: 20px;" id="icon-plus" width="20px" height="20px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button></div>
+        </div>
+        <!--v-if-->
+      </div><!-- Track area -->
+      <div data-IDe4654c2="" class="nb-grid col justify-end gap-xs grow nb-slider__track-area" tabindex="-1">
+        <!--
+            The bounds flank the track rather than sitting under its ends.
+
+            Underneath, they pushed the track to the full width of the row
+            while the number input beside it is inset by its own capsule, so
+            nothing lined up: the track ran past everything else on the line.
+            Inline, the track is shorter and its ends are the component's ends.
+          -->
+        <div data-IDe4654c2="" class="nb-slider__track-row"><span data-IDe4654c2="" class="nb-slider__track-label">0</span>
+          <div data-IDe4654c2="" class="nb-slider__track">
+            <!-- Filled segment -->
+            <div data-IDe4654c2="" class="nb-slider__track__fill" style="left: 20%; width: 40%;"></div><!-- Single handle (circle) -->
+            <!-- Range handles (triangles) -->
+            <div data-IDe4654c2="" class="nb-slider__track__handle nb-slider__track__handle--low" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="60" aria-valuenow="20" aria-label="Minimum" style="left: 20%;"></div>
+            <div data-IDe4654c2="" class="nb-slider__track__handle nb-slider__track__handle--high" role="slider" tabindex="0" aria-valuemin="20" aria-valuemax="100" aria-valuenow="60" aria-label="Maximum" style="left: 60%;"></div>
+            <div data-IDe4654c2="" class="nb-slider__tick"></div><span data-IDe4654c2="" id="slider-ID-low" class="nb-slider__sr-only"> Minimum </span><span data-IDe4654c2="" id="slider-ID-high" class="nb-slider__sr-only"> Maximum </span>
+          </div><span data-IDe4654c2="" class="nb-slider__track-label">100</span>
+        </div>
+      </div><!-- Single slider: number input on the right -->
+      <!-- Range: high number input on the right -->
+      <div data-IDc8beedd="" data-IDe4654c2="" class="nb-number-input nb-number-input--default nb-number-input--md nb-slider__input">
+        <!-- DEFAULT variant -->
+        <!--v-if-->
+        <div data-IDc8beedd="" class="nb-number-input__field-wrapper"><input data-IDc8beedd="" id="number-input-ID" type="number" class="nb-number-input__field" placeholder="" min="20" max="100" step="1">
+          <!--v-if-->
+          <!-- The steppers are for the pointer and touch. They are out of the
+             tab order, as in Carbon, because the arrow keys on the field
+             already step the value, and two extra stops per number field
+             only slow a keyboard user down. At a limit a stepper is
+             aria-disabled, which NbButton draws as disabled. -->
+          <div data-IDc8beedd="" class="nb-number-input__steppers"><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--md nb-button--icon-only nb-number-input__stepper" aria-label="Decrease" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon minus nb-button__icon" style="max-width: 20px; max-height: 20px; height: 20px; width: 20px;" id="icon-minus" width="20px" height="20px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button><span data-IDc8beedd="" class="nb-number-input__divider" aria-hidden="true"></span><button data-IDc9d0845="" data-IDc8beedd="" class="nb-button nb-button--ghost nb-button--md nb-button--icon-only nb-number-input__stepper" aria-label="Increase" type="button" tabindex="-1" data-nb-tooltip-anchor="">
+              <!--v-if--><span data-IDc9d0845="" class="nb-button__decorations"><i data-IDd8e="" data-IDc9d0845="" class="nb-icon plus nb-button__icon" style="max-width: 20px; max-height: 20px; height: 20px; width: 20px;" id="icon-plus" width="20px" height="20px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></i></span>
+            </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div><!-- /__field-box -->
+  <!-- Messages below -->
+  <!--v-if-->
+</div>"
+`;
+
 exports[`NbSlider default render > is unchanged: warning 1`] = `
 "<div data-IDe4654c2="" class="nb-slider nb-slider--md nb-slider--default nb-slider--warning">
   <!-- DEFAULT variant: label above --><label data-v-c1eb01da="" data-IDe4654c2="" class="nb-label nb-label--md nb-slider__label" id="slider-ID-label">Budget
