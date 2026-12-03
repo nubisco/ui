@@ -62,11 +62,22 @@ for (const theme of ['light', 'dark', 'tinted'] as const) {
       const swatch = plane
         .locator('.nb-color-strip-color:not(.nb-color-strip-color-null)')
         .first()
-      const s = await outline(swatch)
-      expect(s.shadow).toBe(`${s.want} 0px 0px 0px 1px inset`)
-      seen.add(s.want)
-      const preview = await outline(plane.locator('.nb-color-panel__preview'))
-      expect(preview.shadow).toBe(`${preview.want} 0px 0px 0px 1px inset`)
+      // The swatch's box-shadow transitions after the theme switch, so read
+      // it again until it has settled on the plane's border.
+      await expect
+        .poll(async () => {
+          const s = await outline(swatch)
+          return s.shadow === `${s.want} 0px 0px 0px 1px inset`
+        })
+        .toBe(true)
+      seen.add((await outline(swatch)).want)
+      const previewEl = plane.locator('.nb-color-panel__preview')
+      await expect
+        .poll(async () => {
+          const p = await outline(previewEl)
+          return p.shadow === `${p.want} 0px 0px 0px 1px inset`
+        })
+        .toBe(true)
     }
     // Each plane has its own strong border, and the panel follows it.
     expect(seen.size).toBeGreaterThan(1)
@@ -88,8 +99,13 @@ for (const theme of ['light', 'dark', 'tinted'] as const) {
     const swatch = dialog
       .locator('.nb-color-strip-color:not(.nb-color-strip-color-null)')
       .first()
+    await expect
+      .poll(async () => {
+        const s = await outline(swatch)
+        return s.shadow === `${s.want} 0px 0px 0px 1px inset`
+      })
+      .toBe(true)
     const s = await outline(swatch)
-    expect(s.shadow).toBe(`${s.want} 0px 0px 0px 1px inset`)
     const want = await dialog.evaluate((el) => {
       const probe = document.createElement('div')
       probe.className = 'nb-layer-3'
