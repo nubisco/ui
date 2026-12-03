@@ -30,6 +30,36 @@ Hide the companion input when screen space is tight or the precise value is not 
   <NbSlider v-model="value" label="Brightness" :show-input="false" style="width: 100%" />
 </preview>
 
+## A painted track
+
+When the scale is itself a picture (a hue, an opacity, a temperature), pass it as `track-fill`. The track grows to 8px so the picture can be read, takes a 1px outline in the plane's strong border so its pale end never melts into the surface, and leaves out the filled segment, because the picture already shows where the value sits. Pair it with `value-text`, so a screen reader hears what the number means.
+
+<preview>
+  <NbSlider v-model="hue" label="Hue" :min="0" :max="360" :track-fill="hueFill" :value-text="degrees" :show-input="false" style="width: 100%" />
+</preview>
+
+```vue
+<template>
+  <NbSlider
+    v-model="hue"
+    label="Hue"
+    :min="0"
+    :max="360"
+    :track-fill="rainbow"
+    :value-text="(v) => `${v} degrees`"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+const hue = ref(214)
+const rainbow =
+  'linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)'
+</script>
+```
+
+Without either prop the slider is drawn exactly as before.
+
 ## Validation states
 
 <preview>

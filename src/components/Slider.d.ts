@@ -27,6 +27,23 @@ interface ISliderProps
    * beside it. Turn them off on a dense row where the bounds are obvious.
    */
   showBounds?: boolean
+  /**
+   * A CSS background painted on the track, such as a gradient.
+   *
+   * For a slider whose scale is itself a picture: a hue, an opacity, a
+   * temperature. The track grows from 2px to 8px so the background can be
+   * read, it takes a 1px outline in `--nb-c-border-strong` so it holds 3:1
+   * on any plane, and the filled segment is left out, because the background
+   * already shows where the value sits. Unset, the track is drawn as before.
+   */
+  trackFill?: string
+  /**
+   * Turns a value into the words a screen reader says for it, and fills
+   * `aria-valuetext` with them ("40 percent", "12 degrees"). In range mode it
+   * names each handle's value. Unset, no `aria-valuetext` is rendered and the
+   * bare number is read, as before.
+   */
+  valueText?: (value: number) => string
 }
 
 type TActiveHandle = 'low' | 'high' | null

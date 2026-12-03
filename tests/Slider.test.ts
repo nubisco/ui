@@ -129,3 +129,87 @@ describe('Slider', () => {
     expect(wrapper.find('.nb-slider__inner-label').text()).toBe('Speed')
   })
 })
+
+describe('Slider trackFill', () => {
+  const HUE =
+    'linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red)'
+  const mountWith = (props = {}) =>
+    mount(Slider, { props: { modelValue: 40, ...props } })
+
+  it('paints the track with the given background and drops the filled segment', () => {
+    const wrapper = mountWith({ trackFill: HUE })
+    expect(wrapper.classes()).toContain('nb-slider--track-fill')
+    const track = wrapper.get('.nb-slider__track')
+    expect(track.attributes('style')).toContain('linear-gradient')
+    expect(wrapper.find('.nb-slider__track__fill').exists()).toBe(false)
+  })
+
+  it('drops the filled segment in range mode too', () => {
+    const wrapper = mountWith({
+      trackFill: HUE,
+      range: true,
+      modelValue: [10, 60],
+    })
+    expect(wrapper.find('.nb-slider__track__fill').exists()).toBe(false)
+    expect(wrapper.findAll('[role="slider"]')).toHaveLength(2)
+  })
+
+  it('keeps the gradient under a validation state', () => {
+    const wrapper = mountWith({ trackFill: HUE, error: 'Too warm' })
+    expect(wrapper.get('.nb-slider__track').attributes('style')).toContain(
+      'linear-gradient',
+    )
+  })
+
+  it('draws the plain track when unset', () => {
+    const wrapper = mountWith()
+    expect(wrapper.classes()).not.toContain('nb-slider--track-fill')
+    expect(wrapper.get('.nb-slider__track').attributes('style')).toBeUndefined()
+    expect(wrapper.find('.nb-slider__track__fill').exists()).toBe(true)
+  })
+
+  it('still moves by keyboard, and emits as before', async () => {
+    const wrapper = mountWith({ trackFill: HUE, modelValue: 10 })
+    await wrapper.get('[role="slider"]').trigger('keydown', { key: 'PageUp' })
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([20])
+    expect(wrapper.emitted('change')?.[0]).toEqual([20])
+  })
+})
+
+describe('Slider valueText', () => {
+  it('fills aria-valuetext on the handle', async () => {
+    const wrapper = mount(Slider, {
+      props: {
+        modelValue: 214,
+        max: 360,
+        label: 'Hue',
+        valueText: (v: number) => `${v} degrees`,
+      },
+    })
+    const handle = wrapper.get('[role="slider"]')
+    expect(handle.attributes('aria-valuetext')).toBe('214 degrees')
+    expect(handle.attributes('aria-valuenow')).toBe('214')
+    await wrapper.setProps({ modelValue: 90 })
+    expect(handle.attributes('aria-valuetext')).toBe('90 degrees')
+  })
+
+  it('names each range handle value', () => {
+    const wrapper = mount(Slider, {
+      props: {
+        range: true,
+        modelValue: [20, 80],
+        valueText: (v: number) => `${v} percent`,
+      },
+    })
+    const [low, high] = wrapper.findAll('[role="slider"]')
+    expect(low.attributes('aria-valuetext')).toBe('20 percent')
+    expect(high.attributes('aria-valuetext')).toBe('80 percent')
+  })
+
+  it('renders no aria-valuetext when unset', () => {
+    const wrapper = mount(Slider, { props: { modelValue: 40 } })
+    expect(
+      wrapper.get('[role="slider"]').attributes('aria-valuetext'),
+    ).toBeUndefined()
+  })
+})

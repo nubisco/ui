@@ -171,6 +171,20 @@ const cases: ICase[] = [
       mount(NbSlider, { props: { label: 'Volume', modelValue: 40 } }),
   },
   {
+    name: 'NbSlider, painted and with value text',
+    render: () =>
+      mount(NbSlider, {
+        props: {
+          label: 'Hue',
+          modelValue: 214,
+          max: 360,
+          showInput: false,
+          trackFill: 'linear-gradient(to right, red, blue)',
+          valueText: (v: number) => `${v} degrees`,
+        },
+      }),
+  },
+  {
     name: 'NbTabs',
     render: () =>
       mount(NbTabs, {

@@ -54,11 +54,16 @@
             <div
               ref="trackRef"
               class="nb-slider__track"
+              :style="trackStyle"
               @mousedown="onTrackMousedown"
               @touchstart.passive="onTrackTouchstart"
             >
               <!-- Filled segment -->
-              <div class="nb-slider__track__fill" :style="fillStyle" />
+              <div
+                v-if="!trackFill"
+                class="nb-slider__track__fill"
+                :style="fillStyle"
+              />
 
               <!-- Single handle (circle) -->
               <div
@@ -69,6 +74,7 @@
                 :aria-valuemin="min"
                 :aria-valuemax="max"
                 :aria-valuenow="singleValue"
+                :aria-valuetext="valueText ? valueText(singleValue) : undefined"
                 :aria-labelledby="label ? labelId : undefined"
                 :aria-disabled="disabled || undefined"
                 :aria-invalid="invalid"
@@ -88,6 +94,7 @@
                   :aria-valuemin="min"
                   :aria-valuemax="highValue"
                   :aria-valuenow="lowValue"
+                  :aria-valuetext="valueText ? valueText(lowValue) : undefined"
                   :aria-label="label ? undefined : 'Minimum'"
                   :aria-labelledby="
                     label ? `${labelId} ${baseId}-low` : undefined
@@ -107,6 +114,7 @@
                   :aria-valuemin="lowValue"
                   :aria-valuemax="max"
                   :aria-valuenow="highValue"
+                  :aria-valuetext="valueText ? valueText(highValue) : undefined"
                   :aria-label="label ? undefined : 'Maximum'"
                   :aria-labelledby="
                     label ? `${labelId} ${baseId}-high` : undefined
@@ -289,6 +297,12 @@ const fillStyle = computed(() => {
   const rightPct = valueToPercent(highValue.value)
   return { left: `${leftPct}%`, width: `${rightPct - leftPct}%` }
 })
+
+// A painted track carries its background inline, so a validation state
+// recolours the handle and the message but never hides the scale itself.
+const trackStyle = computed(() =>
+  props.trackFill ? { background: props.trackFill } : undefined,
+)
 
 // Emit helpers
 function emitSingle(value: number) {
@@ -493,6 +507,7 @@ const rootClasses = computed(() => [
   `nb-slider--${props.variant}`,
   {
     'nb-slider--range': props.range,
+    'nb-slider--track-fill': !!props.trackFill,
     'nb-slider--disabled': props.disabled,
     'nb-slider--error': !!props.error,
     'nb-slider--warning': !props.error && !!props.warning,
@@ -669,6 +684,17 @@ const trackAreaClasses = computed(() => ({
         clip-path: polygon(100% 50%, 0 0, 0 100%);
       }
     }
+  }
+
+  // A painted track (`trackFill`): 8px instead of 2px, so a gradient can be
+  // read, and a 1px inset outline in the plane's strong border, which holds
+  // 3:1 against any layer, so a pale end of the scale never melts into the
+  // surface. The background is inline, from the prop, and the filled segment
+  // is not rendered, because the background already shows the value.
+  &--track-fill &__track {
+    height: 8px;
+    border-radius: var(--nb-radius-pill);
+    box-shadow: inset 0 0 0 1px var(--nb-c-border-strong);
   }
 
   // A range handle is clipped to a triangle, which clips its outline too, so
