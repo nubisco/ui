@@ -117,6 +117,9 @@ export interface INbStrings {
   ratingStars: (count: number) => string
   ratingNotRated: string
   ratingClear: string
+  // NbColorStrip: a swatch with no `label` is named by its colour value
+  colorStripColor: (color: string) => string
+  colorStripNoColor: string
   // NbCodeInput
   codeInputLabel: string
   codeInputDigits: (count: number) => string
@@ -366,6 +369,8 @@ export const NB_DEFAULT_STRINGS: Readonly<INbStrings> = Object.freeze({
     pluralize(count, { one: '{count} star', other: '{count} stars' }),
   ratingNotRated: 'Not rated',
   ratingClear: 'Clear rating',
+  colorStripColor: (color: string) => `Color ${color}`,
+  colorStripNoColor: 'No color',
   codeInputLabel: 'Verification code',
   codeInputDigits: (count: number) =>
     pluralize(count, { one: '{count} digit', other: '{count} digits' }),

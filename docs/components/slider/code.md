@@ -48,6 +48,9 @@ const range = ref<[number, number]>([200, 800])
 | `range`      | `boolean`                    | `false` | Enables two-handle range mode                     |
 | `disabled`   | `boolean`                    | `false` | Disables dragging and input editing               |
 | `showInput`  | `boolean`                    | `true`  | Show `NbNumberInput` alongside the track          |
+| `showBounds` | `boolean`                    | `true`  | Print `min` and `max` either side of the track    |
+| `trackFill`  | `string`                     | -       | A CSS background for the track, e.g. a gradient   |
+| `valueText`  | `(value: number) => string`  | -       | Fills `aria-valuetext` with the words for a value |
 
 ## Events
 
@@ -55,6 +58,23 @@ const range = ref<[number, number]>([200, 800])
 | ------------------- | ---------------------------- | ------------------------------------- |
 | `update:modelValue` | `number \| [number, number]` | Emitted while dragging and on release |
 | `change`            | `number \| [number, number]` | Also emitted on every value change    |
+
+## A painted track and value text
+
+`trackFill` takes any CSS background. The track becomes 8px tall with a 1px inset outline in `--nb-c-border-strong`, and the filled segment is not rendered. The background is set inline, so a validation state recolours the handle and the message and leaves the scale readable. The outline is the only colour the prop adds, and it comes from the plane the slider sits on, so it is right in light, dark and tinted dark.
+
+`valueText` is called with each handle's value and its result is the handle's `aria-valuetext`. In range mode each handle gets its own.
+
+```vue
+<NbSlider
+  v-model="opacity"
+  label="Opacity"
+  :track-fill="`linear-gradient(to right, transparent, ${colour})`"
+  :value-text="(v) => `${v} percent`"
+/>
+```
+
+Unset, neither prop renders anything: no class, no style, no attribute.
 
 ## Interaction
 

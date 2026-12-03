@@ -17,6 +17,13 @@ interface IColorStripProps extends IDefaultProps, IWithLabel {
    * - `fluid`   — label inside the field box.
    */
   variant?: 'default' | 'fluid'
+  /**
+   * Makes the strip one Tab stop, with the arrow keys (Left and Right) and
+   * Home and End moving between swatches, through `useRovingFocus()`. The
+   * stop rests on the selected swatch, or the first one. Space or Enter
+   * picks. Off by default, so every swatch keeps its own Tab stop.
+   */
+  roving?: boolean
 }
 
 export { IColorStripProps, IOption }

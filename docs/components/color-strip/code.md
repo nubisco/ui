@@ -4,7 +4,7 @@ title: Color Strip
 intro: '`NbColorStrip` is a row of color swatches that acts as a color picker. It supports single selection, multi-selection, wrapping into a square grid, a null/clear option, and a view-only mode.'
 source: src/components/ColorStrip.vue
 tab: code
-pageTabs: ['usage', 'code']
+pageTabs: ['usage', 'code', 'accessibility']
 ---
 
 ## Wrap mode
@@ -71,16 +71,17 @@ CSS custom properties are also supported as option colors — the component reso
 
 ## Props
 
-| Prop            | Type                         | Default     | Description                                              |
-| --------------- | ---------------------------- | ----------- | -------------------------------------------------------- |
-| `modelValue`    | `string \| string[] \| null` | -           | Selected value or array in multiple mode (`v-model`)     |
-| `options`       | `IOption[] \| string[]`      | `[]`        | Color swatches as string hex values or `IOption` objects |
-| `label`         | `string`                     | -           | Label shown above the strip                              |
-| `variant`       | `'default' \| 'fluid'`       | `'default'` | Layout variant                                           |
-| `wrap`          | `boolean`                    | `false`     | Break into a near-square grid                            |
-| `allowMultiple` | `boolean`                    | `false`     | Enable multi-selection mode                              |
-| `showNull`      | `boolean`                    | `false`     | Prepend a null/clear swatch (single mode only)           |
-| `onlyView`      | `boolean`                    | `false`     | Display-only, no interaction                             |
+| Prop            | Type                         | Default     | Description                                               |
+| --------------- | ---------------------------- | ----------- | --------------------------------------------------------- |
+| `modelValue`    | `string \| string[] \| null` | -           | Selected value or array in multiple mode (`v-model`)      |
+| `options`       | `IOption[] \| string[]`      | `[]`        | Color swatches as string hex values or `IOption` objects  |
+| `label`         | `string`                     | -           | Label shown above the strip                               |
+| `variant`       | `'default' \| 'fluid'`       | `'default'` | Layout variant                                            |
+| `wrap`          | `boolean`                    | `false`     | Break into a near-square grid                             |
+| `allowMultiple` | `boolean`                    | `false`     | Enable multi-selection mode                               |
+| `showNull`      | `boolean`                    | `false`     | Prepend a null/clear swatch (single mode only)            |
+| `onlyView`      | `boolean`                    | `false`     | Display-only, no interaction                              |
+| `roving`        | `boolean`                    | `false`     | One Tab stop, with the arrow keys moving between swatches |
 
 ## Option interface
 
@@ -88,8 +89,17 @@ CSS custom properties are also supported as option colors — the component reso
 interface IOption {
   value: string
   color: string // hex value or CSS custom property
+  label?: string // the swatch's accessible name, e.g. 'Emerald'
 }
 ```
+
+## Keyboard, with `roving`
+
+`roving` uses `useRovingFocus()`, the composable behind `NbToolbar`. The strip is one Tab stop, which rests on the selected swatch. Left and Right move focus without changing the value, Home and End go to the ends, a disabled swatch is skipped, and Space or Enter picks. Only Left, Right, Home and End are kept by the strip, so inside an `NbMenu` Up and Down still move between the menu's entries. Off, the strip behaves as it always has: a Tab stop per swatch, and the arrow keys do nothing.
+
+## Strings
+
+A swatch with no `label` is named by `colorStripColor(color)` ("Color #4acf7b") and the null swatch by `colorStripNoColor` ("No color"). Both are in the `provideNbStrings()` catalogue, so a product can translate them.
 
 ## Events
 

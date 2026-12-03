@@ -35,6 +35,7 @@ import NbRadio from '../src/components/Radio.vue'
 import NbCodeInput from '../src/components/CodeInput.vue'
 import NbSwitch from '../src/components/Switch.vue'
 import NbSlider from '../src/components/Slider.vue'
+import NbColorStrip from '../src/components/ColorStrip.vue'
 import NbTabs from '../src/components/Tabs.vue'
 import NbAccordion from '../src/components/Accordion.vue'
 import NbAccordionItem from '../src/components/AccordionItem.vue'
@@ -169,6 +170,51 @@ const cases: ICase[] = [
     name: 'NbSlider',
     render: () =>
       mount(NbSlider, { props: { label: 'Volume', modelValue: 40 } }),
+  },
+  {
+    name: 'NbSlider, painted and with value text',
+    render: () =>
+      mount(NbSlider, {
+        props: {
+          label: 'Hue',
+          modelValue: 214,
+          max: 360,
+          showInput: false,
+          trackFill: 'linear-gradient(to right, red, blue)',
+          valueText: (v: number) => `${v} degrees`,
+        },
+      }),
+  },
+  {
+    name: 'NbColorStrip, one colour',
+    render: () =>
+      mount(NbColorStrip, {
+        props: {
+          label: 'Color',
+          options: [{ value: 'a', color: '#2f6fde', label: 'Blue' }, '#dc2626'],
+          modelValue: null,
+        },
+      }),
+  },
+  {
+    name: 'NbColorStrip, several colours, roving',
+    render: () =>
+      mount(NbColorStrip, {
+        props: {
+          label: 'Colors',
+          allowMultiple: true,
+          roving: true,
+          options: ['#2f6fde', '#dc2626', '#16a34a'],
+          modelValue: ['#dc2626'],
+        },
+      }),
+  },
+  {
+    name: 'NbColorStrip, view only',
+    render: () =>
+      mount(NbColorStrip, {
+        props: { onlyView: true, options: ['#2f6fde', '#dc2626'] },
+      }),
   },
   {
     name: 'NbTabs',

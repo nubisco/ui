@@ -3,6 +3,10 @@ import { ref } from 'vue'
 
 const value = ref(50)
 const rangeValue = ref<[number, number]>([200, 800])
+const hue = ref(214)
+const hueFill =
+  'linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)'
+const degrees = (v: number) => `${v} degrees`
 
 const availableProps = [
   {

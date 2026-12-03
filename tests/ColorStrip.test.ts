@@ -1,6 +1,6 @@
 import { glyphStubComputed } from './__mocks__/glyphStub'
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { afterEach, describe, it, expect } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
 import ColorStrip from '../src/components/ColorStrip.vue'
 
 describe('ColorStrip', () => {
@@ -278,5 +278,218 @@ describe('ColorStrip', () => {
     expect(
       afterButtons[0].find('[data-testid="nb-icon"]').attributes('data-name'),
     ).toBe('empty')
+  })
+})
+
+describe('ColorStrip names and states', () => {
+  const OPTIONS = [
+    { value: 'grape', color: '#5c35c4' },
+    { value: 'emerald', color: '#4acf7b', label: 'Emerald' },
+    { value: 'ocean', color: '#214da6' },
+  ]
+  const REAL = {
+    global: {
+      stubs: { NbGrid: false, NbLabel: false, NbIcon: false, NbMessage: false },
+    },
+  }
+  const swatches = (w: ReturnType<typeof mount>) =>
+    w.findAll('button.nb-color-strip-color')
+
+  it('is a radio group named by its label when it selects one colour', () => {
+    const w = mount(ColorStrip, {
+      props: { label: 'Colour', options: OPTIONS, modelValue: 'emerald' },
+      ...REAL,
+    })
+    const strip = w.get('.nb-color-strip')
+    expect(strip.attributes('role')).toBe('radiogroup')
+    const labelId = strip.attributes('aria-labelledby')!
+    expect(w.get(`#${labelId}`).text()).toBe('Colour')
+    expect(swatches(w).map((s) => s.attributes('role'))).toEqual([
+      'radio',
+      'radio',
+      'radio',
+    ])
+    expect(swatches(w).map((s) => s.attributes('aria-checked'))).toEqual([
+      'false',
+      'true',
+      'false',
+    ])
+    expect(swatches(w).map((s) => s.attributes('aria-label'))).toEqual([
+      'Color #5c35c4',
+      'Emerald',
+      'Color #214da6',
+    ])
+  })
+
+  it('is named by the fluid label too', () => {
+    const w = mount(ColorStrip, {
+      props: { label: 'Tint', variant: 'fluid', options: OPTIONS },
+      ...REAL,
+    })
+    const labelId = w.get('.nb-color-strip').attributes('aria-labelledby')!
+    expect(w.get(`#${labelId}`).text()).toBe('Tint')
+  })
+
+  it('names the null swatch "No color" and checks it when nothing is chosen', () => {
+    const w = mount(ColorStrip, {
+      props: { options: OPTIONS, modelValue: null },
+      ...REAL,
+    })
+    const first = swatches(w)[0]
+    expect(first.attributes('aria-label')).toBe('No color')
+    expect(first.attributes('aria-checked')).toBe('true')
+  })
+
+  it('keeps buttons with a pressed state when it selects several', () => {
+    const w = mount(ColorStrip, {
+      props: { allowMultiple: true, options: OPTIONS, modelValue: ['ocean'] },
+      ...REAL,
+    })
+    expect(w.get('.nb-color-strip').attributes('role')).toBe('group')
+    expect(swatches(w).map((s) => s.attributes('role'))).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ])
+    expect(swatches(w).map((s) => s.attributes('aria-pressed'))).toEqual([
+      'false',
+      'false',
+      'true',
+    ])
+  })
+
+  it('names the swatches of a view-only strip and claims no state', () => {
+    const w = mount(ColorStrip, {
+      props: { onlyView: true, options: OPTIONS, modelValue: 'grape' },
+      ...REAL,
+    })
+    expect(w.get('.nb-color-strip').attributes('role')).toBeUndefined()
+    const first = swatches(w)[0]
+    expect(first.attributes('aria-label')).toBe('Color #5c35c4')
+    expect(first.attributes('aria-checked')).toBeUndefined()
+    expect(first.attributes('aria-pressed')).toBeUndefined()
+  })
+})
+
+describe('ColorStrip roving', () => {
+  const OPTIONS = ['#111111', '#222222', '#333333', '#444444']
+  const REAL = {
+    global: {
+      stubs: { NbGrid: false, NbLabel: false, NbIcon: false, NbMessage: false },
+    },
+  }
+  let wrapper: ReturnType<typeof mount> | null = null
+  afterEach(() => {
+    wrapper?.unmount()
+    wrapper = null
+  })
+
+  const mountRoving = async (props = {}) => {
+    wrapper = mount(ColorStrip, {
+      props: {
+        options: OPTIONS,
+        modelValue: '#333333',
+        roving: true,
+        ...props,
+      },
+      attachTo: document.body,
+      ...REAL,
+    })
+    await flushPromises()
+    return wrapper
+  }
+  const buttons = () =>
+    Array.from(
+      document.querySelectorAll<HTMLElement>('button.nb-color-strip-color'),
+    )
+  const tabStops = () => buttons().map((b) => b.getAttribute('tabindex'))
+  const press = (key: string) => {
+    const event = new KeyboardEvent('keydown', {
+      key,
+      bubbles: true,
+      cancelable: true,
+    })
+    document.activeElement!.dispatchEvent(event)
+    return event
+  }
+
+  it('is one Tab stop, resting on the selected swatch', async () => {
+    await mountRoving()
+    expect(tabStops()).toEqual(['-1', '-1', '0', '-1'])
+  })
+
+  it('rests on the first swatch when none is selected', async () => {
+    await mountRoving({ modelValue: '#999999' })
+    expect(tabStops()).toEqual(['0', '-1', '-1', '-1'])
+  })
+
+  it('moves with Left and Right, wraps, and goes to the ends with Home and End', async () => {
+    await mountRoving()
+    buttons()[2].focus()
+    expect(press('ArrowRight').defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(buttons()[3])
+    press('ArrowRight')
+    expect(document.activeElement).toBe(buttons()[0])
+    press('ArrowLeft')
+    expect(document.activeElement).toBe(buttons()[3])
+    press('Home')
+    expect(document.activeElement).toBe(buttons()[0])
+    press('End')
+    expect(document.activeElement).toBe(buttons()[3])
+    expect(tabStops()).toEqual(['-1', '-1', '-1', '0'])
+  })
+
+  it('moves focus only: arrows do not pick a colour', async () => {
+    const w = await mountRoving()
+    buttons()[2].focus()
+    press('ArrowRight')
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('keeps the keys it handles, and lets Up and Down reach a menu around it', async () => {
+    const w = await mountRoving()
+    const outer: string[] = []
+    const listener = (e: Event) => outer.push((e as KeyboardEvent).key)
+    document.body.addEventListener('keydown', listener)
+    buttons()[2].focus()
+    press('ArrowRight')
+    press('Home')
+    const down = press('ArrowDown')
+    press('ArrowUp')
+    document.body.removeEventListener('keydown', listener)
+    expect(outer).toEqual(['ArrowDown', 'ArrowUp'])
+    expect(down.defaultPrevented).toBe(false)
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('skips a disabled swatch', async () => {
+    await mountRoving({
+      options: [
+        '#111111',
+        { value: 'x', color: '#222222', disabled: true },
+        '#333333',
+      ],
+      modelValue: '#111111',
+    })
+    buttons()[0].focus()
+    press('ArrowRight')
+    expect(document.activeElement).toBe(buttons()[2])
+  })
+
+  it('follows a new selection with the Tab stop', async () => {
+    const w = await mountRoving()
+    await w.setProps({ modelValue: '#111111' })
+    await flushPromises()
+    expect(tabStops()).toEqual(['0', '-1', '-1', '-1'])
+  })
+
+  it('gives every swatch its Tab stop back when turned off', async () => {
+    const w = await mountRoving()
+    await w.setProps({ roving: false })
+    await flushPromises()
+    expect(tabStops()).toEqual(['0', '0', '0', '0'])
+    buttons()[0].focus()
+    expect(press('ArrowRight').defaultPrevented).toBe(false)
+    expect(document.activeElement).toBe(buttons()[0])
   })
 })
