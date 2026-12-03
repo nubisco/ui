@@ -25,6 +25,13 @@ export interface IRovingFocusOptions {
    * cannot arrow out of is a poor place to hold the strip's only stop.
    */
   includeFields?: boolean
+  /**
+   * The selector that marks the element owning the roving set, so a control
+   * inside a nested composite is left to that composite. `[role="toolbar"]`
+   * by default, which is what NbToolbar and NbFloatingToolbar render. A
+   * strip that is not a toolbar (NbColorStrip's radio group) names its own.
+   */
+  scope?: string
 }
 
 export function useRovingFocus(
@@ -44,7 +51,7 @@ export function useRovingFocus(
         !item.closest('[inert]') &&
         (options.includeFields || !item.matches(FIELD)) &&
         // A nested composite (a select's listbox) manages its own focus.
-        item.closest('[role="toolbar"]') === el,
+        item.closest(options.scope ?? '[role="toolbar"]') === el,
     )
   }
 

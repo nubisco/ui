@@ -1,0 +1,106 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NbColorStrip default render > is unchanged: default 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--default"><!-- DEFAULT variant: label above via NbLabel --><!--v-if--><!-- FLUID variant: label inside the field box --><!--v-if--><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip" tabindex="-1" style="max-width: none; flex-wrap: nowrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color nb-color-strip-color-null selected" tabindex="0"><!--v-if--><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon empty nb-icon-sm" id="icon-empty" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,128a88,88,0,1,1-88-88A88,88,0,0,1,216,128Z" opacity="0.2"></path><path d="M198.24,62.63l15.68-17.25a8,8,0,0,0-11.84-10.76L186.4,51.86A95.95,95.95,0,0,0,57.76,193.37L42.08,210.62a8,8,0,1,0,11.84,10.76L69.6,204.14A95.95,95.95,0,0,0,198.24,62.63ZM48,128A80,80,0,0,1,175.6,63.75l-107,117.73A79.63,79.63,0,0,1,48,128Zm80,80a79.55,79.55,0,0,1-47.6-15.75l107-117.73A79.95,79.95,0,0,1,128,208Z"></path></svg></i></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(220, 220, 220);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(192, 192, 192);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(128, 128, 128);"></button></div></div>"`;
+
+exports[`NbColorStrip default render > is unchanged: disabled option 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--default"><!-- DEFAULT variant: label above via NbLabel --><!--v-if--><!-- FLUID variant: label inside the field box --><!--v-if--><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip" tabindex="-1" style="max-width: none; flex-wrap: nowrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(18, 52, 86);" disabled=""></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color selected" tabindex="0" style="background-color: rgb(171, 205, 239);"><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon check nb-icon-sm" style="color: black;" id="icon-check" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg></i><!--v-if--></button></div></div>"`;
+
+exports[`NbColorStrip default render > is unchanged: label and a selection 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--default"><!-- DEFAULT variant: label above via NbLabel --><label data-v-c1eb01da="" data-v-ae350ca1="" for="nb-color-strip-ID" class="nb-label nb-label--md">Color<!--v-if--><!-- Optional trailing content: badges, status pills, extra info --></label><!-- FLUID variant: label inside the field box --><!--v-if--><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip" tabindex="-1" style="max-width: none; flex-wrap: nowrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(92, 53, 196);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(74, 207, 123);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color selected" tabindex="0" style="background-color: rgb(33, 77, 166);"><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon check nb-icon-sm" style="color: white;" id="icon-check" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg></i><!--v-if--></button></div></div>"`;
+
+exports[`NbColorStrip default render > is unchanged: multiple 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--default"><!-- DEFAULT variant: label above via NbLabel --><!--v-if--><!-- FLUID variant: label inside the field box --><!--v-if--><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip" tabindex="-1" style="max-width: none; flex-wrap: nowrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(92, 53, 196);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(74, 207, 123);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color selected" tabindex="0" style="background-color: rgb(33, 77, 166);"><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon check nb-icon-sm" style="color: white;" id="icon-check" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg></i><!--v-if--></button></div></div>"`;
+
+exports[`NbColorStrip default render > is unchanged: null swatch 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--default"><!-- DEFAULT variant: label above via NbLabel --><!--v-if--><!-- FLUID variant: label inside the field box --><!--v-if--><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip" tabindex="-1" style="max-width: none; flex-wrap: nowrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color nb-color-strip-color-null selected" tabindex="0"><!--v-if--><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon empty nb-icon-sm" id="icon-empty" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,128a88,88,0,1,1-88-88A88,88,0,0,1,216,128Z" opacity="0.2"></path><path d="M198.24,62.63l15.68-17.25a8,8,0,0,0-11.84-10.76L186.4,51.86A95.95,95.95,0,0,0,57.76,193.37L42.08,210.62a8,8,0,1,0,11.84,10.76L69.6,204.14A95.95,95.95,0,0,0,198.24,62.63ZM48,128A80,80,0,0,1,175.6,63.75l-107,117.73A79.63,79.63,0,0,1,48,128Zm80,80a79.55,79.55,0,0,1-47.6-15.75l107-117.73A79.95,79.95,0,0,1,128,208Z"></path></svg></i></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(255, 0, 0);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(0, 255, 0);"></button></div></div>"`;
+
+exports[`NbColorStrip default render > is unchanged: only view 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--default"><!-- DEFAULT variant: label above via NbLabel --><!--v-if--><!-- FLUID variant: label inside the field box --><!--v-if--><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip only-view" tabindex="-1" style="max-width: none; flex-wrap: nowrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(92, 53, 196);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(74, 207, 123);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(33, 77, 166);"></button></div></div>"`;
+
+exports[`NbColorStrip default render > is unchanged: show null, fluid 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--fluid"><!-- DEFAULT variant: label above via NbLabel --><!--v-if--><!-- FLUID variant: label inside the field box --><div data-v-ae350ca1="" class="nb-color-strip-wrapper__inner-header"><label data-v-ae350ca1="" class="nb-color-strip-wrapper__inner-label">Color</label></div><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip" tabindex="-1" style="max-width: none; flex-wrap: nowrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color nb-color-strip-color-null" tabindex="0"><!--v-if--><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon empty nb-icon-sm" id="icon-empty" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M198.24,62.63l15.68-17.25a8,8,0,0,0-11.84-10.76L186.4,51.86A95.95,95.95,0,0,0,57.76,193.37L42.08,210.62a8,8,0,1,0,11.84,10.76L69.6,204.14A95.95,95.95,0,0,0,198.24,62.63ZM48,128A80,80,0,0,1,175.6,63.75l-107,117.73A79.63,79.63,0,0,1,48,128Zm80,80a79.55,79.55,0,0,1-47.6-15.75l107-117.73A79.95,79.95,0,0,1,128,208Z"></path></svg></i></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color selected" tabindex="0" style="background-color: rgb(92, 53, 196);"><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon check nb-icon-sm" style="color: white;" id="icon-check" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg></i><!--v-if--></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(74, 207, 123);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(33, 77, 166);"></button></div></div>"`;
+
+exports[`NbColorStrip default render > is unchanged: wrap 1`] = `"<div data-v-ae350ca1="" class="nb-color-strip-wrapper nb-color-strip-wrapper--default"><!-- DEFAULT variant: label above via NbLabel --><!--v-if--><!-- FLUID variant: label inside the field box --><!--v-if--><!-- Strip (always rendered) --><div data-v-ae350ca1="" id="nb-color-strip-ID" class="nb-grid row gap-xs shrink-0 nb-color-strip" tabindex="-1" style="max-width: 106px; flex-wrap: wrap;"><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color nb-color-strip-color-null selected" tabindex="0"><!--v-if--><i data-IDd8e="" data-v-ae350ca1="" class="nb-icon empty nb-icon-sm" id="icon-empty" width="16px" height="16px" aria-hidden="true"><svg data-IDd8e="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,128a88,88,0,1,1-88-88A88,88,0,0,1,216,128Z" opacity="0.2"></path><path d="M198.24,62.63l15.68-17.25a8,8,0,0,0-11.84-10.76L186.4,51.86A95.95,95.95,0,0,0,57.76,193.37L42.08,210.62a8,8,0,1,0,11.84,10.76L69.6,204.14A95.95,95.95,0,0,0,198.24,62.63ZM48,128A80,80,0,0,1,175.6,63.75l-107,117.73A79.63,79.63,0,0,1,48,128Zm80,80a79.55,79.55,0,0,1-47.6-15.75l107-117.73A79.95,79.95,0,0,1,128,208Z"></path></svg></i></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(17, 17, 17);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(34, 34, 34);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(51, 51, 51);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(68, 68, 68);"></button><button data-v-ae350ca1="" class="nb-grid row align-center justify-center nb-color-strip-color" tabindex="0" style="background-color: rgb(85, 85, 85);"></button></div></div>"`;
+
+exports[`NbColorStrip default render > keeps its compiled styles 1`] = `
+".nb-color-strip-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nb-color-strip-wrapper--fluid {
+  justify-content: space-between;
+  gap: 0;
+  background: var(--nb-c-field-bg);
+  border-bottom: 1px solid var(--nb-c-field-border);
+  padding-top: 8px;
+  min-height: calc(var(--nb-base-unit) * 8);
+}
+.nb-color-strip-wrapper--fluid .nb-color-strip {
+  padding: 0 var(--nb-field-padding-h) 6px;
+}
+
+.nb-color-strip-wrapper__inner-header {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--nb-field-padding-h);
+  margin-bottom: 4px;
+}
+
+.nb-color-strip-wrapper__inner-label {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--nb-font-family-sans);
+  font-size: var(--nb-type-body-sm-size);
+  font-weight: var(--nb-font-weight-semibold, 600);
+  color: var(--nb-c-text-muted);
+  letter-spacing: var(--nb-type-body-sm-letter-spacing);
+  cursor: default;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-color-strip {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: calc(30px * 8 + 56px);
+}
+.nb-color-strip :deep(button) {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--nb-radius-control);
+  transition: border var(--nb-motion-medium), box-shadow var(--nb-motion-medium);
+}
+.nb-color-strip :deep(button):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.nb-color-strip :deep(button):focus, .nb-color-strip :deep(button):focus-visible, .nb-color-strip :deep(button).selected {
+  border: 1px solid var(--nb-c-surface);
+  outline: 0;
+}
+.nb-color-strip :deep(button):focus:before, .nb-color-strip :deep(button):focus-visible:before, .nb-color-strip :deep(button).selected:before {
+  content: "";
+  position: absolute;
+  top: calc(var(--nb-base-unit) / -2);
+  left: calc(var(--nb-base-unit) / -2);
+  right: calc(var(--nb-base-unit) / -2);
+  bottom: calc(var(--nb-base-unit) / -2);
+  border: 2px solid var(--nb-c-primary);
+}
+.nb-color-strip :deep(button).nb-color-strip-color-null {
+  border-color: var(--nb-c-primary);
+  color: var(--nb-c-primary);
+}
+
+.only-view :deep(button) {
+  cursor: initial;
+}
+.only-view :deep(button):focus, .only-view :deep(button):focus-visible, .only-view :deep(button).selected {
+  border-color: transparent;
+  outline: initial;
+}
+.only-view :deep(button):focus:before, .only-view :deep(button):focus-visible:before, .only-view :deep(button).selected:before {
+  content: none;
+}"
+`;

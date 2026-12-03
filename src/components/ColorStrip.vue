@@ -5,7 +5,12 @@
     <!-- DEFAULT variant: label above via NbLabel -->
     <template v-if="variant === 'default'">
       <slot v-if="$slots.label" name="label" />
-      <NbLabel v-else-if="label" :for="colorStripId" :disabled="false">
+      <NbLabel
+        v-else-if="label"
+        :id="labelId"
+        :for="colorStripId"
+        :disabled="false"
+      >
         {{ label }}
       </NbLabel>
     </template>
@@ -16,7 +21,7 @@
       class="nb-color-strip-wrapper__inner-header"
     >
       <slot v-if="$slots.label" name="label" />
-      <label v-else class="nb-color-strip-wrapper__inner-label">{{
+      <label v-else :id="labelId" class="nb-color-strip-wrapper__inner-label">{{
         label
       }}</label>
     </div>
@@ -24,11 +29,15 @@
     <!-- Strip (always rendered) -->
     <NbGrid
       :id="colorStripId"
+      :ref="setStripRef"
       dir="row"
       gap="xs"
       :class="classes"
       :shrink="false"
       :style="stripStyle"
+      :role="stripRole"
+      :aria-labelledby="label && !$slots.label ? labelId : undefined"
+      v-on="roving ? rovingListeners : {}"
     >
       <NbGrid
         is="button"
@@ -39,6 +48,16 @@
         :class="buttonClasses(option)"
         :style="buttonStyle(option)"
         :disabled="option.disabled"
+        :role="stripRole === 'radiogroup' ? 'radio' : undefined"
+        :aria-label="swatchName(option)"
+        :aria-checked="
+          stripRole === 'radiogroup'
+            ? String(isSelected(option.value))
+            : undefined
+        "
+        :aria-pressed="
+          stripRole === 'group' ? String(isSelected(option.value)) : undefined
+        "
         @click="!onlyView && selectOption(option.value)"
       >
         <NbIcon
@@ -61,9 +80,18 @@
 import NbLabel from './Label.vue'
 import NbGrid from './Grid.vue'
 import NbIcon from './Icon.vue'
-import { computed, ref, watch } from 'vue'
+import {
+  computed,
+  nextTick,
+  ref,
+  shallowRef,
+  watch,
+  type ComponentPublicInstance,
+} from 'vue'
 import { useId } from 'vue'
 import { IColorStripProps, IOption } from './ColorStrip'
+import { useNbStrings } from '@/composables/useNbStrings.composable'
+import { useRovingFocus } from '@/composables/useRovingFocus.composable'
 
 const props = withDefaults(defineProps<IColorStripProps>(), {
   options: () => ['#DCDCDC', '#C0C0C0', '#808080'],
@@ -74,10 +102,13 @@ const props = withDefaults(defineProps<IColorStripProps>(), {
   label: undefined,
   id: undefined,
   variant: 'default',
+  roving: false,
 })
 
 const autoId = `nb-color-strip-${useId()}`
 const colorStripId = computed(() => props.id ?? autoId)
+const labelId = computed(() => `${colorStripId.value}-label`)
+const strings = useNbStrings()
 
 const model = defineModel<any>({
   set: (val) => val,
@@ -228,6 +259,90 @@ const selectOption = (value: string | number | null | undefined) => {
     model.value = value
   }
 }
+
+/*
+ * What a screen reader is told. These add no class, style or element, so the
+ * strip draws exactly as it did before they existed.
+ *
+ * A strip that selects one colour is a radio group, with each swatch a radio
+ * and its checked state. One that selects several keeps its buttons, each
+ * with a pressed state. A view-only strip selects nothing, so it has no group
+ * role and no state, only the names.
+ */
+const stripRole = computed<'radiogroup' | 'group' | undefined>(() => {
+  if (props.onlyView) return undefined
+  return props.allowMultiple ? 'group' : 'radiogroup'
+})
+
+/** The option's own `label`, or its colour read out, or "No color". */
+const swatchName = (option: IOption): string => {
+  if (isNullOption(option)) return strings.value.colorStripNoColor
+  if (option.label) return option.label
+  return strings.value.colorStripColor(String(option.color ?? option.value))
+}
+
+/*
+ * `roving`: one Tab stop for the whole strip, arrows between swatches.
+ *
+ * Off by default. The composable only acts on an element it is given, so
+ * while `roving` is off it holds null and the strip keeps a Tab stop per
+ * swatch, with no listener and no tabindex change.
+ */
+const stripEl = shallowRef<HTMLElement | null>(null)
+const rovingRoot = shallowRef<HTMLElement | null>(null)
+
+function setStripRef(el: Element | ComponentPublicInstance | null) {
+  const node = el && '$el' in el ? el.$el : el
+  stripEl.value = node instanceof HTMLElement ? node : null
+}
+
+const rovingFocus = useRovingFocus(rovingRoot, {
+  orientation: () => 'horizontal',
+  scope: '.nb-color-strip',
+})
+
+/*
+ * Only the keys the strip handled stop here. Inside a menu, Up and Down
+ * still reach the menu, while Left and Right stay with the swatches.
+ */
+function onRovingKeydown(event: KeyboardEvent) {
+  rovingFocus.onKeydown(event)
+  if (event.defaultPrevented) event.stopPropagation()
+}
+
+const rovingListeners = {
+  keydown: onRovingKeydown,
+  focusin: rovingFocus.onFocusIn,
+}
+
+/** The Tab stop rests on the selected swatch, as a radio group's does. */
+function restOnSelected() {
+  if (!rovingRoot.value) return
+  const list = rovingFocus.items()
+  const selected = list.findIndex((item) => item.classList.contains('selected'))
+  if (selected !== -1) rovingFocus.activeIndex.value = selected
+  rovingFocus.sync()
+}
+
+watch(
+  [() => props.roving, stripEl],
+  ([on, el], [wasOn]) => {
+    if (!on && wasOn && el) {
+      // Back to a Tab stop per swatch, the tabindex NbGrid gives a button.
+      el.querySelectorAll<HTMLElement>('button').forEach((button) =>
+        button.setAttribute('tabindex', '0'),
+      )
+    }
+    rovingRoot.value = on ? el : null
+  },
+  { flush: 'post' },
+)
+
+watch(
+  [rovingRoot, () => model.value, optionsToRender],
+  () => nextTick(restOnSelected),
+  { flush: 'post' },
+)
 
 // Utility function to get contrast color
 function getContrastingColor(option: string | IOption): string {

@@ -4,6 +4,15 @@ import { ref } from 'vue'
 const singleModel = ref('#5c35c4')
 const nullModel = ref(null)
 const multipleModel = ref<string[]>(['ocean'])
+const rovingModel = ref('emerald')
+
+const namedOptions = [
+  { value: 'grape', color: '#5c35c4', label: 'Grape' },
+  { value: 'emerald', color: '#4acf7b', label: 'Emerald' },
+  { value: 'ocean', color: '#214da6', label: 'Ocean' },
+  { value: 'amber', color: '#f59e0b', label: 'Amber' },
+  { value: 'crimson', color: '#dc2626', label: 'Crimson' },
+]
 
 const options = [
   { value: 'grape', color: '#5c35c4' },
