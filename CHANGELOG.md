@@ -1,3 +1,10 @@
+# [5.74.0](https://github.com/nubisco/ui/compare/v5.73.0...v5.74.0) (2026-12-03)
+
+
+### Features
+
+* NbSlider trackFill and valueText, NbColorStrip names, states and opt-in roving ([#33](https://github.com/nubisco/ui/issues/33)) ([5a1ac8e](https://github.com/nubisco/ui/commit/5a1ac8e32009ac1e7c18bf155a8377bd5c4d7ee3))
+
 # [5.73.0](https://github.com/nubisco/ui/compare/v5.72.1...v5.73.0) (2026-12-02)
 
 
