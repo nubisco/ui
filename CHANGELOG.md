@@ -1,3 +1,10 @@
+## [5.75.1](https://github.com/nubisco/ui/compare/v5.75.0...v5.75.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **slider:** the number input is named after its slider ([#35](https://github.com/nubisco/ui/issues/35)) ([4840b65](https://github.com/nubisco/ui/commit/4840b65e7cb08c7f3d0d523d2c420bc05d53bb59)), closes [#33](https://github.com/nubisco/ui/issues/33)
+
 # [5.75.0](https://github.com/nubisco/ui/compare/v5.74.0...v5.75.0) (2026-12-03)
 
 
