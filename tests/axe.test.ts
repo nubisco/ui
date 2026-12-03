@@ -174,6 +174,23 @@ const cases: ICase[] = [
       mount(NbSlider, { props: { label: 'Volume', modelValue: 40 } }),
   },
   {
+    name: 'NbSlider, range',
+    render: () =>
+      mount(NbSlider, {
+        props: {
+          label: 'Price',
+          range: true,
+          modelValue: [200, 800],
+          max: 1000,
+        },
+      }),
+  },
+  {
+    name: 'NbSlider, range without a label',
+    render: () =>
+      mount(NbSlider, { props: { range: true, modelValue: [20, 60] } }),
+  },
+  {
     name: 'NbSlider, painted and with value text',
     render: () =>
       mount(NbSlider, {

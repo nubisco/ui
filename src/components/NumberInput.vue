@@ -14,6 +14,8 @@
         <input
           :id="inputId"
           ref="inputRef"
+          :aria-label="ariaLabel"
+          :aria-labelledby="ariaLabelledby"
           :aria-invalid="ariaInvalid"
           :aria-describedby="describedBy"
           type="number"
@@ -146,6 +148,8 @@
           <input
             :id="inputId"
             ref="inputRef"
+            :aria-label="ariaLabel"
+            :aria-labelledby="ariaLabelledby"
             :aria-invalid="ariaInvalid"
             :aria-describedby="describedBy"
             type="number"
@@ -268,6 +272,17 @@ export interface INumberInputProps extends IFieldComponent {
   min?: number
   max?: number
   step?: number
+  /**
+   * A name for the field when it shows no `label` of its own, set on the
+   * `<input>`. Unset, no `aria-label` is rendered.
+   */
+  ariaLabel?: string
+  /**
+   * The ids of the elements that name the field, set on the `<input>`, for a
+   * field whose name is already on screen elsewhere (NbSlider points it at its
+   * own label). Unset, no `aria-labelledby` is rendered.
+   */
+  ariaLabelledby?: string
 }
 
 const props = withDefaults(defineProps<INumberInputProps>(), {
@@ -285,6 +300,8 @@ const props = withDefaults(defineProps<INumberInputProps>(), {
   disabled: false,
   required: false,
   id: undefined,
+  ariaLabel: undefined,
+  ariaLabelledby: undefined,
 })
 
 const emit = defineEmits<{

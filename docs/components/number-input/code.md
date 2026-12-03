@@ -39,21 +39,23 @@ The label sits inside the field, where a placeholder would be while it is empty,
 
 ## Props
 
-| Prop          | Type                   | Default     | Description                                 |
-| ------------- | ---------------------- | ----------- | ------------------------------------------- |
-| `modelValue`  | `number \| null`       | `null`      | Current value (`v-model`)                   |
-| `label`       | `string`               | -           | Label text                                  |
-| `placeholder` | `string`               | -           | Placeholder shown when value is empty       |
-| `helper`      | `string`               | -           | Helper text below the field                 |
-| `error`       | `string`               | -           | Error message: triggers error state         |
-| `warning`     | `string`               | -           | Warning message: triggers warning state     |
-| `min`         | `number`               | -           | Minimum allowed value                       |
-| `max`         | `number`               | -           | Maximum allowed value                       |
-| `step`        | `number`               | `1`         | Increment/decrement amount per button press |
-| `variant`     | `'default' \| 'fluid'` | `'default'` | Layout variant                              |
-| `disabled`    | `boolean`              | `false`     | Disables the field and buttons              |
-| `required`    | `boolean`              | `false`     | Marks the field as required (adds `*`)      |
-| `id`          | `string`               | auto        | Native input id (auto-generated if omitted) |
+| Prop             | Type                   | Default     | Description                                                               |
+| ---------------- | ---------------------- | ----------- | ------------------------------------------------------------------------- |
+| `modelValue`     | `number \| null`       | `null`      | Current value (`v-model`)                                                 |
+| `label`          | `string`               | -           | Label text                                                                |
+| `placeholder`    | `string`               | -           | Placeholder shown when value is empty                                     |
+| `helper`         | `string`               | -           | Helper text below the field                                               |
+| `error`          | `string`               | -           | Error message: triggers error state                                       |
+| `warning`        | `string`               | -           | Warning message: triggers warning state                                   |
+| `min`            | `number`               | -           | Minimum allowed value                                                     |
+| `max`            | `number`               | -           | Maximum allowed value                                                     |
+| `step`           | `number`               | `1`         | Increment/decrement amount per button press                               |
+| `variant`        | `'default' \| 'fluid'` | `'default'` | Layout variant                                                            |
+| `disabled`       | `boolean`              | `false`     | Disables the field and buttons                                            |
+| `required`       | `boolean`              | `false`     | Marks the field as required (adds `*`)                                    |
+| `id`             | `string`               | auto        | Native input id (auto-generated if omitted)                               |
+| `ariaLabel`      | `string`               | -           | A name on the `<input>`, for a field with no `label`                      |
+| `ariaLabelledby` | `string`               | -           | Ids of the elements that name the `<input>`, for a name already on screen |
 
 ## Events
 

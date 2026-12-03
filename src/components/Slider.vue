@@ -25,6 +25,8 @@
           :max="highValue"
           :step="step"
           :disabled="disabled"
+          :aria-label="handleLabel('low')"
+          :aria-labelledby="handleLabelledBy('low')"
           class="nb-slider__input"
           @update:model-value="onLowInputChange"
           @change="onLowInputChange"
@@ -75,7 +77,7 @@
                 :aria-valuemax="max"
                 :aria-valuenow="singleValue"
                 :aria-valuetext="valueText ? valueText(singleValue) : undefined"
-                :aria-labelledby="label ? labelId : undefined"
+                :aria-labelledby="handleLabelledBy(null)"
                 :aria-disabled="disabled || undefined"
                 :aria-invalid="invalid"
                 :aria-describedby="messageId"
@@ -95,10 +97,8 @@
                   :aria-valuemax="highValue"
                   :aria-valuenow="lowValue"
                   :aria-valuetext="valueText ? valueText(lowValue) : undefined"
-                  :aria-label="label ? undefined : 'Minimum'"
-                  :aria-labelledby="
-                    label ? `${labelId} ${baseId}-low` : undefined
-                  "
+                  :aria-label="handleLabel('low')"
+                  :aria-labelledby="handleLabelledBy('low')"
                   :aria-disabled="disabled || undefined"
                   :aria-invalid="invalid"
                   :aria-describedby="messageId"
@@ -115,10 +115,8 @@
                   :aria-valuemax="max"
                   :aria-valuenow="highValue"
                   :aria-valuetext="valueText ? valueText(highValue) : undefined"
-                  :aria-label="label ? undefined : 'Maximum'"
-                  :aria-labelledby="
-                    label ? `${labelId} ${baseId}-high` : undefined
-                  "
+                  :aria-label="handleLabel('high')"
+                  :aria-labelledby="handleLabelledBy('high')"
                   :aria-disabled="disabled || undefined"
                   :aria-invalid="invalid"
                   :aria-describedby="messageId"
@@ -153,6 +151,8 @@
           :max="max"
           :step="step"
           :disabled="disabled"
+          :aria-label="handleLabel(range ? 'high' : null)"
+          :aria-labelledby="handleLabelledBy(range ? 'high' : null)"
           class="nb-slider__input"
           @update:model-value="
             range ? onHighInputChange($event) : onSingleInputChange($event)
@@ -221,6 +221,24 @@ const {
 } = useFieldMessage(props, baseId)
 
 const activeHandle = ref<TActiveHandle>(null)
+
+/*
+ * The name of each value, read by its handle and by the number field beside
+ * it, so the two always say the same thing. With a label it is the label
+ * ("Volume"), and in range mode the label and the end ("Price Minimum").
+ * Without one, a range end is named by the end alone, and a single slider has
+ * no name, which the accessibility page asks the caller to fix with a label.
+ * `null` is the single value.
+ */
+function handleLabelledBy(handle: TActiveHandle): string | undefined {
+  if (!props.label) return undefined
+  return handle ? `${labelId.value} ${baseId.value}-${handle}` : labelId.value
+}
+
+function handleLabel(handle: TActiveHandle): string | undefined {
+  if (props.label || !handle) return undefined
+  return handle === 'low' ? 'Minimum' : 'Maximum'
+}
 
 // Derived values
 const singleValue = computed<number>(() => {

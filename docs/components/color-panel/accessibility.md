@@ -27,7 +27,7 @@ In an `NbMenu`, the swatch row is one stop in the menu's order: <kbd>↑</kbd> a
 
 ## What the component guarantees
 
-- **Every control is a library control with its own name.** The presets are an `NbColorStrip` radio group ("Blue, radio, checked"), the sliders are `NbSlider`s named "Hue", "Saturation" and "Lightness", and the hex field is an `NbTextInput` named "Hex".
+- **Every control is a library control with its own name.** The presets are an `NbColorStrip` radio group ("Blue, radio, checked"), the sliders are `NbSlider`s named "Hue", "Saturation" and "Lightness", and at `md` the number field beside each slider carries the same name. The hex field is an `NbTextInput` named "Hex".
 - **Each slider says its value in words.** "Hue, slider, 214 degrees", "Saturation, slider, 72 percent", through `aria-valuetext`.
 - **One visible name.** With presets, the panel's `label` is the radio group's label, and the panel's group is named by the same element, so the name is written once.
 - **The committed value is read once.** A polite live region reads "Color #2f6fde" after a commit. A drag commits on release, and a run of key presses is read when the presses stop, so it never reads every step.
@@ -47,7 +47,6 @@ In an `NbMenu`, the swatch row is one stop in the menu's order: <kbd>↑</kbd> a
 
 ## Known gaps
 
-- **At `md`, each slider's number input has no name of its own.** It comes from `NbSlider`, whose number input is not yet named after the slider's label (the same entry is in `tests/axe-baseline.json` for `NbSlider`). The handle beside it is named. At `sm` there is no number input.
 - **In a menu, Up and Down reach the swatch row only from the entries next to it.** A menu that wraps from its last entry to its first does not stop on a row placed first.
 - **No manual screen reader pass** has been recorded for this component.
 
