@@ -30,6 +30,8 @@ import NbCheckboxGroup from './CheckboxGroup.vue'
 import NbChipGroup from './ChipGroup.vue'
 import NbCloseButton from './CloseButton.vue'
 import NbCodeInput from './CodeInput.vue'
+import NbColorPanel from './ColorPanel.vue'
+import NbColorPicker from './ColorPicker.vue'
 import NbColorStrip from './ColorStrip.vue'
 import NbDataTable from './DataTable.vue'
 import NbDefinitionList from './DefinitionList.vue'
@@ -172,6 +174,8 @@ const components = {
   NbDragHandle,
   NbEmptyState,
   NbReorderList,
+  NbColorPanel,
+  NbColorPicker,
   NbColorStrip,
   NbDataTable,
   NbPagination,

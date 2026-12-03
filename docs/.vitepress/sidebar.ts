@@ -106,6 +106,8 @@ export const sidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Close Button', link: '/components/close-button/usage' },
       { text: 'Code Editor', link: '/components/code-editor/usage' },
       { text: 'Code Input', link: '/components/code-input/usage' },
+      { text: 'Color Panel', link: '/components/color-panel/usage' },
+      { text: 'Color Picker', link: '/components/color-picker/usage' },
       { text: 'Color Strip', link: '/components/color-strip/usage' },
       { text: 'Command Palette', link: '/components/command-palette/usage' },
       { text: 'Confirm', link: '/components/confirm/usage' },

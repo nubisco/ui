@@ -326,6 +326,8 @@ Most component libraries impose styling opinions that are hard to override. Nubi
 | `NbCodeInput`   | One-time or device code input, segmented slots over one native field               |
 | `NbRating`      | Star rating, read only or as a radio group input, clearable                        |
 | `NbColorStrip`  | Color strip with single/multi-select                                               |
+| `NbColorPanel`  | Choose a color: presets, hue, saturation and lightness sliders, and a hex field    |
+| `NbColorPicker` | Color field that takes a hex value and opens an `NbColorPanel` in a popover        |
 
 ### Actions
 
