@@ -56,6 +56,10 @@ A permission can also be a plain string, which shows without an icon.
 
 `approve` and `deny` only report the answer. Sending it is the product's work, and for an OAuth authorization it is usually a real form post, because the answer comes back as a redirect the browser has to follow. Set `busy` while it is being sent.
 
+## The application's name is not yours
+
+`clientName` is whatever the application registered itself as, so it is somebody else's text inside the question. The component drops control and format characters from it (including the bidirectional overrides that reorder what is read), collapses its whitespace and caps it at 80 characters. `account` and `returnHost` get the same treatment. Always pass `returnHost`, taken from the redirect address the server has already validated: it is the one line that says where the answer really goes.
+
 ## Props
 
 | Prop           | Type                                                  | Default     | Description                                                       |

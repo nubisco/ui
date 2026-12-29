@@ -10,9 +10,10 @@
 
     <template v-if="descriptionParts.length" #description>
       <template v-for="(part, index) in descriptionParts" :key="index">
-        <span v-if="part.strong" class="nb-consent__strong">{{
+        <bdi v-if="part.kind === 'client'">{{ part.text }}</bdi>
+        <bdi v-else-if="part.kind === 'strong'" class="nb-consent__strong">{{
           part.text
-        }}</span>
+        }}</bdi>
         <template v-else>{{ part.text }}</template>
       </template>
     </template>
@@ -29,7 +30,7 @@
     <template v-else-if="state === 'consent'">
       <NbContainedList
         v-if="permissionRows.length"
-        :title="strings.consentAbleTo(clientName)"
+        :title="strings.consentAbleTo(client)"
         size="md"
         wrap
       >
@@ -74,9 +75,9 @@
 
       <p v-if="finePrint.length" class="nb-consent__fine">
         <template v-for="(part, index) in finePrint" :key="index">
-          <span v-if="part.strong" class="nb-consent__strong">{{
+          <bdi v-if="part.kind === 'strong'" class="nb-consent__strong">{{
             part.text
-          }}</span>
+          }}</bdi>
           <template v-else>{{ part.text }}</template>
         </template>
       </p>
@@ -156,61 +157,96 @@ const emit = defineEmits<{
 const strings = useNbStrings()
 const uid = useId()
 
+/**
+ * The application's name is whatever it registered itself as, so it is
+ * somebody else's text inside our sentences. Control and format characters
+ * (which include the bidirectional overrides that can reorder what is read)
+ * are dropped, whitespace is collapsed and the length is capped, so a name
+ * cannot rewrite the question it appears in. The account and the return host
+ * get the same treatment.
+ */
+const NAME_LIMIT = 80
+function plain(value: string | undefined | null): string {
+  const cleaned = (value ?? '')
+    .replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const chars = Array.from(cleaned)
+  return chars.length > NAME_LIMIT
+    ? `${chars.slice(0, NAME_LIMIT).join('')}…`
+    : cleaned
+}
+
+const client = computed(() => plain(props.clientName))
+const signedInAs = computed(() => plain(props.account))
+const returnTo = computed(() => plain(props.returnHost))
+
 const title = computed(() => {
   const s = strings.value
   if (props.state === 'loading') return s.consentLoading
   if (props.state === 'invalid') return s.consentInvalidTitle
   if (props.state === 'signed-out') return s.consentSignInTitle
-  return s.consentTitle(props.clientName, props.productName ?? '')
+  return s.consentTitle(client.value, plain(props.productName))
 })
 
+type TPartKind = 'text' | 'client' | 'strong'
 interface IPart {
   text: string
-  strong: boolean
+  kind: TPartKind
 }
 
 /**
- * A catalogue string decides where a value sits in the sentence, so the value
- * is found in the finished sentence and set apart there, rather than the
- * sentence being assembled around it in English word order.
+ * A catalogue string decides where a value sits in the sentence, so each
+ * value is found in the finished sentence and set apart there, rather than
+ * the sentence being assembled around it in English word order. A value set
+ * apart is its own element, isolated from the direction of the text around it.
  */
-function emphasise(sentence: string, value: string | undefined): IPart[] {
-  if (!sentence) return []
-  const at = value ? sentence.indexOf(value) : -1
-  if (!value || at < 0) return [{ text: sentence, strong: false }]
-  return [
-    { text: sentence.slice(0, at), strong: false },
-    { text: value, strong: true },
-    { text: sentence.slice(at + value.length), strong: false },
-  ].filter((part) => part.text !== '')
+function mark(
+  sentence: string,
+  values: Array<{ value: string; kind: TPartKind }>,
+): IPart[] {
+  let parts: IPart[] = sentence ? [{ text: sentence, kind: 'text' }] : []
+  for (const { value, kind } of values) {
+    if (!value) continue
+    parts = parts.flatMap((part) => {
+      const at = part.kind === 'text' ? part.text.indexOf(value) : -1
+      if (at < 0) return [part]
+      return [
+        { text: part.text.slice(0, at), kind: 'text' as const },
+        { text: value, kind },
+        { text: part.text.slice(at + value.length), kind: 'text' as const },
+      ].filter((piece) => piece.text !== '')
+    })
+  }
+  return parts
 }
 
 const descriptionParts = computed<IPart[]>(() => {
   const s = strings.value
+  const asClient = { value: client.value, kind: 'client' as const }
   if (props.state === 'loading') return []
-  if (props.state === 'invalid') return emphasise(s.consentInvalidBody, '')
+  if (props.state === 'invalid') return mark(s.consentInvalidBody, [])
   if (props.state === 'signed-out') {
-    return emphasise(s.consentSignInBody(props.clientName), '')
+    return mark(s.consentSignInBody(client.value), [asClient])
   }
-  return props.account
-    ? emphasise(
-        s.consentSignedInAs(props.account, props.clientName),
-        props.account,
-      )
-    : emphasise(s.consentAccessOnly(props.clientName), '')
+  return signedInAs.value
+    ? mark(s.consentSignedInAs(signedInAs.value, client.value), [
+        { value: signedInAs.value, kind: 'strong' },
+        asClient,
+      ])
+    : mark(s.consentAccessOnly(client.value), [asClient])
 })
 
 const finePrint = computed<IPart[]>(() => {
-  const parts = props.returnHost
-    ? emphasise(
-        strings.value.consentReturnTo(props.returnHost),
-        props.returnHost,
-      )
+  const parts = returnTo.value
+    ? mark(strings.value.consentReturnTo(returnTo.value), [
+        { value: returnTo.value, kind: 'strong' },
+      ])
     : []
   if (props.revokeHint) {
     parts.push({
       text: `${parts.length ? ' ' : ''}${props.revokeHint}`,
-      strong: false,
+      kind: 'text',
     })
   }
   return parts

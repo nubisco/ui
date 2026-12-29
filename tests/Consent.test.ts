@@ -123,6 +123,29 @@ describe('NbConsent', () => {
     expect(w.findAll('button')).toHaveLength(0)
   })
 
+  it('treats the application name as somebody else’s text', () => {
+    // A right-to-left override, a line break and a zero-width space: the
+    // tricks that reorder or hide what a person reads.
+    const w = mount(Consent, {
+      props: {
+        ...base,
+        clientName: 'Cla\u202Eude\n\u200B   Trusted',
+      },
+    })
+    expect(w.find('h1').text()).toBe('Connect Cla ude Trusted to OpenBridge?')
+    const isolated = w.find('.nb-entry-card__description bdi:not([class])')
+    expect(isolated.text()).toBe('Cla ude Trusted')
+  })
+
+  it('caps a name too long to be a name', () => {
+    const w = mount(Consent, {
+      props: { ...base, clientName: 'x'.repeat(500) },
+    })
+    expect(w.find('.nb-contained-list__title').text()).toBe(
+      `${'x'.repeat(80)}… will be able to`,
+    )
+  })
+
   it('takes its own button labels', () => {
     const w = mount(Consent, {
       props: { ...base, connectLabel: 'Allow', cancelLabel: 'Refuse' },
