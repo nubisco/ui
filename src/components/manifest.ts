@@ -82,6 +82,8 @@ export const COMPONENT_MANIFEST = {
   NbMessage: 'Message',
   NbModal: 'Modal',
   NbConfirm: 'Confirm',
+  NbConsent: 'Consent',
+  NbEntryCard: 'EntryCard',
   NbNotificationCenter: 'NotificationCenter',
   NbNotificationCenterItem: 'NotificationCenterItem',
   NbNumberInput: 'NumberInput',

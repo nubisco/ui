@@ -39,6 +39,37 @@ describe('Checkbox', () => {
     expect(wrapper.find('.nb-checkbox__label').text()).toBe('Accept terms')
   })
 
+  it('adds nothing to the markup without a helper', () => {
+    const wrapper = mount(Checkbox, { props: { label: 'Accept terms' } })
+    expect(wrapper.find('.nb-checkbox__text').exists()).toBe(false)
+    const input = wrapper.find('input')
+    expect(input.attributes('aria-labelledby')).toBeUndefined()
+    expect(input.attributes('aria-describedby')).toBeUndefined()
+    expect(wrapper.find('.nb-checkbox__label').attributes('id')).toBeUndefined()
+  })
+
+  it('shows a helper under the label, as a description and not part of the name', () => {
+    const wrapper = mount(Checkbox, {
+      props: { label: 'Operate devices', helper: 'Switch and open things.' },
+    })
+    const label = wrapper.find('.nb-checkbox__label')
+    const helper = wrapper.find('.nb-checkbox__helper')
+    expect(label.text()).toBe('Operate devices')
+    expect(helper.text()).toBe('Switch and open things.')
+    const input = wrapper.find('input')
+    expect(input.attributes('aria-labelledby')).toBe(label.attributes('id'))
+    expect(input.attributes('aria-describedby')).toBe(helper.attributes('id'))
+  })
+
+  it('ignores a helper without a label', () => {
+    const wrapper = mount(Checkbox, {
+      props: { helper: 'Orphan' },
+      slots: { default: '<span class="custom">Custom</span>' },
+    })
+    expect(wrapper.find('.nb-checkbox__helper').exists()).toBe(false)
+    expect(wrapper.find('.custom').exists()).toBe(true)
+  })
+
   it('renders slot content when no label prop', () => {
     const wrapper = mount(Checkbox, {
       slots: { default: '<span class="custom">Custom</span>' },

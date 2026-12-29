@@ -7,7 +7,8 @@
         :disabled="isDisabled"
         :indeterminate="indeterminate"
         :aria-invalid="group?.invalid?.value"
-        :aria-describedby="group?.describedBy?.value"
+        :aria-labelledby="hasHelper ? labelId : undefined"
+        :aria-describedby="describedBy"
         class="nb-checkbox__input"
         @change="handleChange"
       />
@@ -29,13 +30,17 @@
         <span v-if="indeterminate" class="nb-checkbox__dash" />
       </span>
     </span>
-    <span v-if="label" class="nb-checkbox__label">{{ label }}</span>
+    <span v-if="hasHelper" class="nb-checkbox__text">
+      <span :id="labelId" class="nb-checkbox__label">{{ label }}</span>
+      <span :id="helperId" class="nb-checkbox__helper">{{ helper }}</span>
+    </span>
+    <span v-else-if="label" class="nb-checkbox__label">{{ label }}</span>
     <slot v-else />
   </label>
 </template>
 
 <script setup lang="ts">
-import { computed, inject } from 'vue'
+import { computed, inject, useId } from 'vue'
 import { ICheckboxProps } from './Checkbox.d'
 import { NB_CHECKBOX_GROUP_CONTEXT } from './CheckboxGroup.context'
 
@@ -51,6 +56,21 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 // Group-level disabled cascades to every child without prop-drilling
 const group = inject(NB_CHECKBOX_GROUP_CONTEXT, null)
 const isDisabled = computed(() => props.disabled || !!group?.disabled.value)
+
+// The helper sits inside the <label>, whose whole text would otherwise become
+// the checkbox's name. Naming the input from the label line alone keeps the
+// helper a description. Without a helper nothing changes: no ids, same markup.
+const uid = useId()
+const labelId = `${uid}-label`
+const helperId = `${uid}-helper`
+const hasHelper = computed(() => !!props.label && !!props.helper)
+const describedBy = computed(() => {
+  const ids = [
+    group?.describedBy?.value,
+    hasHelper.value ? helperId : undefined,
+  ].filter(Boolean)
+  return ids.length ? ids.join(' ') : undefined
+})
 
 function handleChange(e: Event) {
   if (!isDisabled.value) {
@@ -136,6 +156,20 @@ function handleChange(e: Event) {
     font-size: var(--nb-type-body-compact-size);
     color: var(--nb-c-text);
     line-height: var(--nb-type-body-compact-line-height);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nb-spacing-4);
+    min-width: 0;
+  }
+
+  &__helper {
+    font-size: var(--nb-type-helper-text-size);
+    line-height: var(--nb-type-helper-text-line-height);
+    letter-spacing: var(--nb-type-helper-text-letter-spacing);
+    color: var(--nb-c-text-muted);
   }
 
   /* Checked / indeterminate state */

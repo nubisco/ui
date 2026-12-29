@@ -69,6 +69,7 @@ const consentError = computed(() =>
 | `label`         | `string`  | `undefined` | Optional label text to display                     |
 | `disabled`      | `boolean` | `false`     | Prevents interaction and dims the control          |
 | `indeterminate` | `boolean` | `false`     | Shows a dash instead of a tick ("select all" rows) |
+| `helper`        | `string`  | `undefined` | A line of help under the label. Needs a `label`    |
 
 ## NbCheckboxGroup props
 
