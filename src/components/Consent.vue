@@ -162,24 +162,29 @@ const uid = useId()
  * somebody else's text inside our sentences. Control and format characters
  * (which include the bidirectional overrides that can reorder what is read)
  * are dropped, whitespace is collapsed and the length is capped, so a name
- * cannot rewrite the question it appears in. The account and the return host
- * get the same treatment.
+ * cannot rewrite the question it appears in. The account gets the same
+ * treatment.
+ *
+ * The return host is cleaned but never shortened: the end of a host is the
+ * part that says whose it is, so a cut-off one could show a trusted-looking
+ * start and hide the real domain. It wraps instead.
  */
 const NAME_LIMIT = 80
-function plain(value: string | undefined | null): string {
+function plain(
+  value: string | undefined | null,
+  limit: number = NAME_LIMIT,
+): string {
   const cleaned = (value ?? '')
     .replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim()
   const chars = Array.from(cleaned)
-  return chars.length > NAME_LIMIT
-    ? `${chars.slice(0, NAME_LIMIT).join('')}…`
-    : cleaned
+  return chars.length > limit ? `${chars.slice(0, limit).join('')}…` : cleaned
 }
 
 const client = computed(() => plain(props.clientName))
 const signedInAs = computed(() => plain(props.account))
-const returnTo = computed(() => plain(props.returnHost))
+const returnTo = computed(() => plain(props.returnHost, Infinity))
 
 const title = computed(() => {
   const s = strings.value
@@ -296,6 +301,8 @@ function toggle(id: string, on: boolean): void {
     font-size: var(--nb-type-body-sm-size);
     line-height: var(--nb-type-body-sm-line-height);
     letter-spacing: var(--nb-type-body-sm-letter-spacing);
+    // A long return host wraps in full rather than running out of the card.
+    overflow-wrap: anywhere;
   }
 
   &__wide {

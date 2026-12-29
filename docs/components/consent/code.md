@@ -58,7 +58,7 @@ A permission can also be a plain string, which shows without an icon.
 
 ## The application's name is not yours
 
-`clientName` is whatever the application registered itself as, so it is somebody else's text inside the question. The component drops control and format characters from it (including the bidirectional overrides that reorder what is read), collapses its whitespace and caps it at 80 characters. `account` and `returnHost` get the same treatment. Always pass `returnHost`, taken from the redirect address the server has already validated: it is the one line that says where the answer really goes.
+`clientName` is whatever the application registered itself as, so it is somebody else's text inside the question. The component drops control and format characters from it (including the bidirectional overrides that reorder what is read), collapses its whitespace and caps it at 80 characters. `account` gets the same treatment. `returnHost` is cleaned the same way but never shortened, because the end of a host is the part that says whose it is: a long one wraps. Always pass `returnHost`, taken from the redirect address the server has already validated: it is the one line that says where the answer really goes.
 
 ## Props
 

@@ -146,6 +146,14 @@ describe('NbConsent', () => {
     )
   })
 
+  it('never shortens the return host, whose end says whose it is', () => {
+    const host = `claude.example.test.${'a'.repeat(120)}.attacker.example.test`
+    const w = mount(Consent, { props: { ...base, returnHost: host } })
+    const shown = w.find('.nb-consent__fine .nb-consent__strong').text()
+    expect(shown).toBe(host)
+    expect(shown.endsWith('.attacker.example.test')).toBe(true)
+  })
+
   it('takes its own button labels', () => {
     const w = mount(Consent, {
       props: { ...base, connectLabel: 'Allow', cancelLabel: 'Refuse' },
