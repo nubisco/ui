@@ -66,6 +66,25 @@ export function focusablesWithin(root: HTMLElement | null): HTMLElement[] {
   ).filter((el) => el.getAttribute('aria-disabled') !== 'true')
 }
 
+/**
+ * Where Tab stops inside `root`, for a surface that runs the Tab cycle itself.
+ *
+ * `focusablesWithin` plus the disabled buttons that explain themselves. Those
+ * are never where focus is put, but the person tabbing has to be able to reach
+ * them: leaving them out made the cycle jump over one at either end of a
+ * surface (a footer's primary, most often), and its reason could not be read.
+ */
+export function tabStopsWithin(root: HTMLElement | null): HTMLElement[] {
+  if (!root) return []
+  return Array.from(
+    root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter(
+    (el) =>
+      el.getAttribute('aria-disabled') !== 'true' ||
+      el.classList.contains('nb-button--explained'),
+  )
+}
+
 /** Every `aria-modal` surface currently on screen, in document order. */
 export function openModalSurfaces(): HTMLElement[] {
   if (typeof document === 'undefined') return []
@@ -195,7 +214,7 @@ export function useFocusTrap(options: IFocusTrapOptions): {
     // key handling.
     if (inFloating(document.activeElement)) return
 
-    const items = focusables()
+    const items = tabStopsWithin(root)
     const activeEl = document.activeElement as Element | null
 
     if (items.length === 0) {

@@ -72,6 +72,7 @@ import {
 import {
   FOCUSABLE_SELECTOR,
   focusablesWithin,
+  tabStopsWithin,
   openModalSurfaces,
 } from '@/composables/useFocusTrap.composable'
 import {
@@ -302,7 +303,7 @@ function onSurfaceKeydown(event: KeyboardEvent) {
   }
 
   if (event.key !== 'Tab') return
-  const stops = focusablesWithin(surfaceRef.value)
+  const stops = tabStopsWithin(surfaceRef.value)
   const active = document.activeElement
   const atStart =
     !stops.length || active === stops[0] || active === surfaceRef.value
