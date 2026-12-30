@@ -1,3 +1,10 @@
+## [5.76.2](https://github.com/nubisco/ui/compare/v5.76.1...v5.76.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **button:** a disabled button's reason can be reached by hover, tap and Tab ([#39](https://github.com/nubisco/ui/issues/39)) ([ac030f4](https://github.com/nubisco/ui/commit/ac030f4a1bb137509e3c7081163e19a1fd571b1b))
+
 ## [5.76.1](https://github.com/nubisco/ui/compare/v5.76.0...v5.76.1) (2026-12-30)
 
 
