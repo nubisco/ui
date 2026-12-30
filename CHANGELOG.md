@@ -1,3 +1,10 @@
+## [5.76.1](https://github.com/nubisco/ui/compare/v5.76.0...v5.76.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* three phone problems in the shell, the stepper and the dialog footer ([#38](https://github.com/nubisco/ui/issues/38)) ([13d3d38](https://github.com/nubisco/ui/commit/13d3d387ddf779936efd0c31a8457f1328b0ada0))
+
 # [5.76.0](https://github.com/nubisco/ui/compare/v5.75.1...v5.76.0) (2026-12-30)
 
 
