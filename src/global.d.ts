@@ -46,6 +46,7 @@ import ColorPicker from './components/ColorPicker.vue'
 import ColorStrip from './components/ColorStrip.vue'
 import CommandPalette from './components/CommandPalette.vue'
 import Confirm from './components/Confirm.vue'
+import Consent from './components/Consent.vue'
 import ContainedList from './components/ContainedList.vue'
 import ContainedListItem from './components/ContainedListItem.vue'
 import ContentSwitcher from './components/ContentSwitcher.vue'
@@ -56,6 +57,7 @@ import DefinitionList from './components/DefinitionList.vue'
 import DefinitionListItem from './components/DefinitionListItem.vue'
 import DragHandle from './components/DragHandle.vue'
 import EmptyState from './components/EmptyState.vue'
+import EntryCard from './components/EntryCard.vue'
 import Field from './components/Field.vue'
 import FileUploader from './components/FileUploader.vue'
 import Flag from './components/Flag.vue'
@@ -188,6 +190,7 @@ declare module 'vue' {
     NbColorStrip: typeof ColorStrip
     NbCommandPalette: typeof CommandPalette
     NbConfirm: typeof Confirm
+    NbConsent: typeof Consent
     NbContainedList: typeof ContainedList
     NbContainedListItem: typeof ContainedListItem
     NbContentSwitcher: typeof ContentSwitcher
@@ -198,6 +201,7 @@ declare module 'vue' {
     NbDefinitionListItem: typeof DefinitionListItem
     NbDragHandle: typeof DragHandle
     NbEmptyState: typeof EmptyState
+    NbEntryCard: typeof EntryCard
     NbField: typeof Field
     NbFileUploader: typeof FileUploader
     NbFlag: typeof Flag

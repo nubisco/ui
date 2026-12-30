@@ -308,6 +308,8 @@ Most component libraries impose styling opinions that are hard to override. Nubi
 | :------------ | :-------------------------------------------------------------------------------------- |
 | `NbGrid`      | Responsive flexbox grid system with breakpoints                                         |
 | `NbPanel`     | Surface container with configurable background and border                               |
+| `NbEntryCard` | The card at a product's front door: sign-in, consent, no access                         |
+| `NbConsent`   | Asks whether an application may connect to the account                                  |
 | `NbModal`     | Dialog overlay with focus trap and backdrop                                             |
 | `NbPopover`   | Non-modal dialog anchored to its trigger, holding a form or a panel, a sheet on a phone |
 | `NbAppUpdate` | Tells an open tab a new version is deployed, and asks for a refresh when the tab breaks |

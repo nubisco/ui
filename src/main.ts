@@ -452,6 +452,15 @@ export { default as NbModal } from './components/Modal.vue'
 export type { IModalProps, TModalSize } from './components/Modal.d'
 export type { TModalRole } from './components/Modal.d'
 export { default as NbConfirm } from './components/Confirm.vue'
+export { default as NbConsent } from './components/Consent.vue'
+export type {
+  IConsentOption,
+  IConsentPermission,
+  IConsentProps,
+  TConsentState,
+} from './components/Consent.d'
+export { default as NbEntryCard } from './components/EntryCard.vue'
+export type { IEntryCardProps } from './components/EntryCard.d'
 export type {
   IConfirmProps,
   IConfirmOptions,

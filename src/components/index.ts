@@ -75,6 +75,8 @@ import NbNubiscoPlatformMark from './NubiscoPlatformMark.vue'
 import NbMessage from './Message.vue'
 import NbModal from './Modal.vue'
 import NbConfirm from './Confirm.vue'
+import NbConsent from './Consent.vue'
+import NbEntryCard from './EntryCard.vue'
 import NbNotificationCenter from './NotificationCenter.vue'
 import NbNotificationCenterItem from './NotificationCenterItem.vue'
 import NbNumberInput from './NumberInput.vue'
@@ -209,6 +211,8 @@ const components = {
   NbMessage,
   NbModal,
   NbConfirm,
+  NbConsent,
+  NbEntryCard,
   NbNotificationCenter,
   NbNotificationCenterItem,
   NbNumberInput,

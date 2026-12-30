@@ -294,6 +294,22 @@ export interface INbStrings {
   toastError: string
   toastWarning: string
   toastInfo: string
+  // NbConsent
+  /** `product` is empty when the screen was given no product name. */
+  consentTitle: (client: string, product: string) => string
+  consentSignedInAs: (account: string, client: string) => string
+  consentAccessOnly: (client: string) => string
+  consentAbleTo: (client: string) => string
+  consentReturnTo: (host: string) => string
+  consentCancel: string
+  consentConnect: string
+  consentLoading: string
+  consentInvalidTitle: string
+  consentInvalidBody: string
+  consentInvalidReason: string
+  consentSignInTitle: string
+  consentSignInBody: (client: string) => string
+  consentSignIn: string
 }
 
 export type TNbStringsOverrides = Partial<INbStrings>
@@ -534,6 +550,25 @@ export const NB_DEFAULT_STRINGS: Readonly<INbStrings> = Object.freeze({
   toastError: 'Error',
   toastWarning: 'Warning',
   toastInfo: 'Information',
+  consentTitle: (client: string, product: string) =>
+    product ? `Connect ${client} to ${product}?` : `Connect ${client}?`,
+  consentSignedInAs: (account: string, client: string) =>
+    `Signed in as ${account}. ${client} gets the access below, and nothing else.`,
+  consentAccessOnly: (client: string) =>
+    `${client} gets the access below, and nothing else.`,
+  consentAbleTo: (client: string) => `${client} will be able to`,
+  consentReturnTo: (host: string) => `You return to ${host}.`,
+  consentCancel: 'Cancel',
+  consentConnect: 'Connect',
+  consentLoading: 'Checking the request',
+  consentInvalidTitle: 'This request cannot continue',
+  consentInvalidBody:
+    'Nothing was shared. Start the connection again from your application.',
+  consentInvalidReason: 'The connection request is not valid.',
+  consentSignInTitle: 'Sign in to continue',
+  consentSignInBody: (client: string) =>
+    `Sign in to decide whether ${client} may connect.`,
+  consentSignIn: 'Sign in',
 })
 
 export const NB_STRINGS_KEY: InjectionKey<ComputedRef<INbStrings>> =
