@@ -2186,6 +2186,15 @@ defineExpose({
 // still reflows into one column at 320px and at 200% zoom instead of being
 // pushed to a negative width inside a frame that cannot scroll.
 .nb-shell--collapsed {
+  // The closed inspector waits past the right edge of this row. `hidden` clips
+  // it and still leaves the row scrollable from script, so any
+  // `scrollIntoView` (a tour moving to a step, say) slid the page sideways and
+  // left it there. `clip` draws the same pixels and cannot be scrolled. An
+  // engine without it keeps the `hidden` declared on the row itself.
+  .nb-shell__content-row {
+    overflow: clip;
+  }
+
   .nb-shell__sidebar {
     position: absolute;
     top: 0;

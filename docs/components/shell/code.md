@@ -1175,6 +1175,7 @@ A few things change only while the frame is collapsed, so a desktop never sees t
 - **A phone held sideways collapses too.** Width alone sees an 844px landscape phone as a desktop, so the frame also collapses on a touch screen with no hover that is at most 500px tall. Desktops, Tauri windows and touch laptops driven by a mouse never match. `collapse-at="none"` turns this off with the rest.
 - **The frame's own controls are 44px**: the drawer toggle, the sheet's dismiss button and the contextbar toggle.
 - **Fixedbar children may shrink** (`min-width: 0`), so a strip of tabs scrolls inside itself instead of widening the page.
+- **The collapsed frame never scrolls sideways.** The closed inspector waits past the right edge, clipped in a way `scrollIntoView` cannot scroll to.
 - **On a phone the topbar's right half scrolls sideways** instead of clipping, and the left half keeps at least `min(40%, 10rem)` for the breadcrumb. It is a safety net: fold page actions into an [`NbActionGroup`](/components/action-group/usage) with `overflow="phone"` so they never need it. An absolutely positioned dropdown of your own inside `topbar-right` is clipped by that scroll box. The library's popovers teleport and are not.
 
 To keep your own controls clear of the sheet's dismiss button, read the inset the sheet publishes. It is set only on the overlay, so it falls back to zero everywhere else:

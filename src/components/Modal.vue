@@ -442,7 +442,8 @@ $modal-sizes: (
  * Carbon's footer. The buttons are xl (64px), bleed to the dialog's edges and
  * have square corners even under the rounded appearance: they are the bottom
  * edge of the dialog, not buttons placed on it, and the dialog's own corner
- * clips the outer two. One button spans the right half. Two share the row.
+ * clips the outer two. One button spans the right half (the whole row on a
+ * phone, below). Two share the row.
  * Three are a quarter each, gathered on the right, with the left quarter
  * left empty: Carbon's "each is 25% of the modal width and aligned to the
  * right side".
@@ -518,6 +519,12 @@ $modal-sizes: (
     // Zero everywhere else. Inside the height, not added to it.
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top);
+  }
+
+  // Half a phone's width is a small target beside an empty half, so a lone
+  // button takes the row. Two already share it.
+  .nb-modal--footer .nb-modal--actions :deep(> :only-child) {
+    flex-basis: 100%;
   }
 
   // The footer is the last thing on the screen, so it clears the home
