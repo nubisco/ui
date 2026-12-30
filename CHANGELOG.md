@@ -1,3 +1,10 @@
+# [5.76.0](https://github.com/nubisco/ui/compare/v5.75.1...v5.76.0) (2026-12-30)
+
+
+### Features
+
+* **consent:** NbEntryCard and NbConsent, and a helper line on NbCheckbox ([#37](https://github.com/nubisco/ui/issues/37)) ([709b59a](https://github.com/nubisco/ui/commit/709b59ad9678420c2a15af6d5ad6c0a0c1a12ee1))
+
 ## [5.75.1](https://github.com/nubisco/ui/compare/v5.75.0...v5.75.1) (2026-12-03)
 
 
