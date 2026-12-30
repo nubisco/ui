@@ -237,7 +237,11 @@ const linkTag = computed<string | Component>(() => {
 // link with no href in every app that has a router installed.
 const anchorAttrs = computed(() => {
   if (linkTag.value !== 'a') return {}
-  if (isInert.value) return { role: 'link' }
+  if (isInert.value) {
+    // Without an href an <a> has no tab stop, so a link that says why it is
+    // unavailable is given one, or the keyboard could never read the reason.
+    return explained.value ? { role: 'link', tabindex: 0 } : { role: 'link' }
+  }
   return { href: resolvedHref.value, target: props.target, rel: props.rel }
 })
 
@@ -826,8 +830,10 @@ onMounted(() => {
   }
 
   // A disabled button that explains itself takes the pointer, so its
-  // tooltip can open on hover. Clicks are swallowed in script.
-  &--explained:not(&--loading) {
+  // tooltip can open on hover and on a tap. Clicks are swallowed in script.
+  // It has to outrank the disabled rule above: a bare `--explained` class
+  // lost to it, and the pointer never reached the button.
+  &[aria-disabled='true']#{&}--explained:not(&--loading) {
     pointer-events: auto;
   }
 

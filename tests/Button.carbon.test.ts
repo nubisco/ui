@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import { createRouter, createMemoryHistory, RouterLink } from 'vue-router'
+import {
+  focusablesWithin,
+  tabStopsWithin,
+} from '../src/composables/useFocusTrap.composable'
 import Button from '../src/components/Button.vue'
 
 describe('NbButton anatomy', () => {
@@ -160,6 +164,31 @@ describe('NbButton disabledReason', () => {
     expect(chip?.textContent).toContain('Already sent')
     expect(chip?.textContent).toContain('Send')
     w.unmount()
+  })
+
+  it('gives a link a tab stop, which it has none of without an href', () => {
+    const w = mount(Button, {
+      props: { href: '/next', disabled: true, disabledReason: 'Not yet' },
+      slots: { default: 'Next' },
+    })
+    expect(w.attributes('href')).toBeUndefined()
+    expect(w.attributes('tabindex')).toBe('0')
+    const plain = mount(Button, {
+      props: { href: '/next', disabled: true },
+      slots: { default: 'Next' },
+    })
+    expect(plain.attributes('tabindex')).toBeUndefined()
+  })
+
+  it('counts as a tab stop for a surface, but not as a place to put focus', () => {
+    const root = document.createElement('div')
+    root.innerHTML =
+      '<button class="nb-button nb-button--explained" aria-disabled="true"></button>' +
+      '<button class="nb-button" aria-disabled="true"></button>' +
+      '<button class="nb-button"></button>'
+    const [explained, , enabled] = Array.from(root.children)
+    expect(tabStopsWithin(root)).toEqual([explained, enabled])
+    expect(focusablesWithin(root)).toEqual([enabled])
   })
 
   it('stays natively disabled without a reason', () => {

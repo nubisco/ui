@@ -287,8 +287,10 @@ stays in place, disabled, and its tooltip says why. More than three go into an
 </preview>
 
 `disabled-reason` keeps a disabled button in the tab order (it carries
-`aria-disabled` instead of native `disabled`), so the reason opens on hover and
-on keyboard focus, and a screen reader hears it as the button's description.
+`aria-disabled` instead of native `disabled`), so the reason opens on hover, on
+keyboard focus and on a tap, and a screen reader hears it as the button's
+description. None of the three presses the button, and that holds for a button
+given a `to` or `href` too.
 
 ```vue
 <NbButton
