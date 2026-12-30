@@ -178,6 +178,7 @@ function onSelect() {
 <style scoped lang="scss">
 @use '../styles/logic/motion' as motion;
 @use '../styles/logic/radius' as radius;
+@use '../styles/variables/breakpoints' as bp;
 
 .nb-stepper__step {
   position: relative;
@@ -407,6 +408,39 @@ function onSelect() {
       (var(--nb-stepper-marker) - var(--nb-stepper-line)) / 2
     );
     inline-size: var(--nb-stepper-line);
+  }
+}
+
+// ── Phone ─────────────────────────────────────────────────────────────
+//
+// Four steps at the 8rem floor need 512px, and a phone dialog has 350. A
+// horizontal row keeps its words for the current step only: every other step
+// is its marker, and its text stays in the accessibility tree.
+@include bp.phone {
+  .nb-stepper__step[data-orientation='horizontal'] {
+    min-inline-size: calc(var(--nb-stepper-marker) + var(--nb-stepper-gap));
+
+    &[aria-current='step'] {
+      flex-grow: 3;
+      min-inline-size: 0;
+    }
+
+    &:not([aria-current='step']) .nb-stepper__text {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+// Without its words a step that can be clicked is only as tall as its marker.
+@include bp.phone-touch {
+  .nb-stepper__step--clickable[data-orientation='horizontal']
+    .nb-stepper__body {
+    min-block-size: 44px;
   }
 }
 

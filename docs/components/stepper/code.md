@@ -50,7 +50,13 @@ finished out of order.
 
 ## Narrow viewports
 
-A horizontal step never compresses past `--nb-stepper-step-min`, which is `8rem`
+On a phone (the library's one [phone layout](/components/shell/code#on-a-phone)
+signal) a horizontal stepper keeps its words for the current step only. Every
+other step shows its marker, and its label, description and status stay
+available to a screen reader. Four or five steps fit a phone dialog with no
+horizontal scroll, and nothing has to be configured.
+
+Everywhere else a horizontal step never compresses past `--nb-stepper-step-min`, which is `8rem`
 (`6.5rem` at `size="sm"`). Below the width that allows, the list scrolls
 horizontally instead of squeezing. That is deliberate: five steps in a 360px
 viewport would otherwise get about 70px each, which is one word per line and a
@@ -66,10 +72,9 @@ Two consequences worth knowing:
   view. It only does this when the list actually overflows, so a stepper that
   fits never moves the page.
 
-Under about 672px (the `md` breakpoint in [the grid](/components/grid/usage)),
-prefer switching to vertical rather than relying on the scroll. Vertical is the
-better answer on a phone in every case: it needs no horizontal gesture, the
-labels get the full width, and the arrow keys follow the reading direction.
+Switch to vertical when the labels of the other steps matter on a narrow
+screen. Vertical needs no horizontal gesture, every label gets the full width,
+and the arrow keys follow the reading direction.
 
 ```vue
 <template>
